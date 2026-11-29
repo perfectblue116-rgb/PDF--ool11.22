@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PDFツール</title><meta name="app-version" content="2026-11-29-imgconv">
+<title>PDFツール</title><meta name="app-version" content="2026-11-29-textfont2">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563eb"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PDFツール">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -109,6 +109,12 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 #ffw .ffb{display:flex;gap:6px;align-items:center;padding:6px 8px;border-top:1px solid var(--bd)}
 #fbar{display:none;position:fixed;z-index:61;gap:8px;align-items:center;background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:3px 8px;box-shadow:0 2px 10px #0004;font-size:12px;color:var(--fg)}
 #fbar button{padding:2px 8px}
+#fpk{display:none;position:fixed;z-index:80;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:10px;box-shadow:0 6px 24px #0005;overflow:auto;font-size:13px}
+#fpk .fph{position:sticky;top:0;display:flex;gap:6px;padding:8px;background:var(--cd);border-bottom:1px solid var(--bd)}#fpk .fph input{flex:1;min-width:0}
+#fpk .fpb{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;border-bottom:1px solid var(--bd)}#fpk .fpb button{font-size:12px;padding:3px 8px}#fpk .fpb input{width:120px}
+#fpk .fpg{padding:6px 10px 2px;color:var(--mu);font-size:11px;font-weight:bold}
+#fpk .fpi{display:flex;flex-direction:column;gap:1px;padding:5px 10px;cursor:pointer;border-left:3px solid transparent}#fpk .fpi:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}#fpk .fpi.on{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent)}
+#fpk .fpn{font-size:11px;color:var(--mu)}#fpk .fpv{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dpop{display:none;position:fixed;z-index:62;gap:6px 8px;align-items:center;flex-wrap:wrap;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;box-shadow:0 4px 16px #0004;font-size:13px;max-width:92vw}
 #dpop input[type=date],#dpop select{font:inherit;color:var(--fg);background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:3px 6px}
 .ffo{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--fg)}
@@ -199,7 +205,7 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 <span>線色<input type="color" id="sc" value="#ff0000"></span><span>塗り<input type="color" id="fc" value="#ffff00"></span>
 <span title="塗りの濃さ。左端で塗りなし（完全に透明）、右端で不透明。左側ほど細かく調整できます">透過<input type="range" id="fa" min="0" max="100" step="1" value="71" style="width:110px"><b id="fav" style="display:inline-block;min-width:34px;text-align:right">50%</b></span><span title="線の濃さ。左端で線が見えなくなり、右端で不透明">線透過<input type="range" id="la" min="0" max="100" step="1" value="100" style="width:90px"><b id="lav" style="display:inline-block;min-width:34px;text-align:right">100%</b></span><span>線幅<input type="number" id="sw" min="0" value="2" step="0.5"></span>
 <span id="tcw" style="display:none">文字色<input type="color" id="tc" value="#000000"></span>
-<span id="txw" style="display:none">文字サイズ<input type="number" id="fs" min="4" value="18"> 行間<input type="number" id="lh" min="0.5" max="5" step="0.1" value="1.2" title="行間（文字サイズの倍率。1.2が標準）" style="width:56px"><span id="fnw" style="display:none"><select id="fnt" title="フォント"><option value="">自動（元のフォント／標準）</option><option value="msg">ＭＳ ゴシック</option><option value="msp">ＭＳ Ｐゴシック</option><option value="msm">ＭＳ 明朝</option><option value="mspm">ＭＳ Ｐ明朝</option><option value="maru">丸ゴシック</option><option value="meiryo">メイリオ</option><option value="yug">游ゴシック</option><option value="yum">游明朝</option><option value="arial">Arial</option><option value="times">Times New Roman</option></select><button id="bdb" title="太字"><b>B</b></button><button id="itb" title="斜体"><i>I</i></button></span><span id="txa"><textarea id="tx" placeholder="テキスト（改行可）"></textarea></span></span>
+<span id="txw" style="display:none">文字サイズ<input type="number" id="fs" min="4" value="18"> 行間<input type="number" id="lh" min="0.5" max="5" step="0.1" value="1.2" title="行間（文字サイズの倍率。1.2が標準）" style="width:56px"><span id="fnw" style="display:none"><select id="fnt" title="フォント"><option value="">自動（元のフォント／標準）</option><option value="msg">ＭＳ ゴシック</option><option value="msp">ＭＳ Ｐゴシック</option><option value="msm">ＭＳ 明朝</option><option value="mspm">ＭＳ Ｐ明朝</option><option value="maru">丸ゴシック</option><option value="meiryo">メイリオ</option><option value="yug">游ゴシック</option><option value="yum">游明朝</option><option value="arial">Arial</option><option value="times">Times New Roman</option></select><button class="fnl" title="フォントを検索・プレビューして選択（このPCにインストールされているフォントも選べます）">🔍フォント一覧</button><button class="fna" title="フォント名を入力して一覧に追加します">＋名前で追加</button><button id="bdb" title="太字"><b>B</b></button><button id="itb" title="斜体"><i>I</i></button></span><span id="txa"><textarea id="tx" placeholder="テキスト（改行可）"></textarea></span></span>
 <span id="sgw" style="display:none"><label><input type="checkbox" id="sg">各辺の寸法を表示</label></span>
 <span id="urw" style="display:none">🔗リンク<input type="text" id="url" placeholder="https://…" style="width:210px"></span>
 <span title="塗りつぶしで線とみなす濃さ。線が薄い図面は大きく">線検出<input type="range" id="th" min="120" max="250" value="200" style="width:70px"></span><span title="塗りつぶしを線の内側へ広げる量(pt)。白い隙間が残るときだけ少し大きく。0なら線に触れる位置まで">塗り広げ<input type="range" id="gw" min="0" max="3" step="0.1" value="0.2" style="width:70px"></span><label title="オンのとき、線の上をクリック（タップ）した時だけ塗ります。オフにすると線の内側（空白）をクリックしても塗れます"><input type="checkbox" id="lo" checked>線上のみ塗る</label>
@@ -215,6 +221,7 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 <b>元データの選択</b>：何も図形が無い所をクリックすると、PDFに元から入っている画像・図形を選択できます（「元データも選択」で切替）。ドラッグで移動、Deleteで白塗り削除、右クリックで重ね順など。選択した範囲は画像として切り出して編集可能にします。<br>
 <b>サムネイル</b>：左端のアイコンまたは「ホーム／表示→サムネイル」で開閉。クリックでそのページへ移動（青枠は現在の表示範囲）、Ctrl／Shiftで複数選択し、🗑またはDeleteで削除。サムネイルをドラッグで並べ替え（複数選択して移動も可）、空白部分からドラッグで範囲選択。別のPDFをサムネイル欄へドロップすると、青線の位置にページを追加します（保存でPDFに反映）。<br>
 <b>しおり</b>：「ホーム／表示→しおり」で左にしおり欄を開閉。大項目・細目を追加し、行クリックでそのページへ移動。保存したPDFは他のPDFビューアで開いてもしおり欄が開いた状態で表示されます（結合・分割・圧縮でも引き継ぎ）。<br>
+<b>文字のフォント（PC内）</b>：フォント欄の「🔍フォント一覧」で、フォントを検索しながら実際の書体で見比べて選べます。このパソコンに入っている主なフォント（BIZ UD・HG・UDデジタル教科書体など）は自動で一覧に出ます。「💻PC内の全フォントを読み込む」を押すとインストール済みの全フォントを追加（Chrome／Edge。初回のみ許可）。一覧に無いものは「＋名前で追加」。文字編集で書き換えた文字は、元PDFのフォント名からこのPCにある同じフォントを探して表示するため、元の文字と新しく入力した文字が同じ書体になります（同じフォントがPCに無い場合はゴシック／明朝など近い書体）<br>
 <b>画像変換</b>：「整理→画像変換」で画像を選択（ドロップも可）し、①HEIC→JPEG変換／②容量を小さくする／③高画質化 を選んで「変換を実行」。結果は「PC保存」（複数はZIP）、または「PDFへ貼付」で編集画面のPDFに貼り付けできます（置く位置をクリック）。<br>
 <b>パスワード</b>：編集画面ツールバーの「🔒保存時にパスワード」にチェックして入力すると、PDF保存時にパスワード付きで保存されます。既存PDFには「整理→パスワード」から設定できます。<br>
 <b>文字のフォント</b>：テキスト選択中のツールバーでＭＳ ゴシック／ＭＳ Ｐゴシック／ＭＳ 明朝／ＭＳ Ｐ明朝／丸ゴシック等を選択でき、B（太字）・I（斜体）にも対応します（端末に無いフォントは近い書体で表示）。<b>ポリライン</b>：「注釈→ポリライン」でクリックを重ねて折れ線を連続して描けます（ダブルクリック／Enter／右クリックで確定。iPadは画面下の「✓ 確定」、または始点・最後の点をタップ。多角形は始点をタップすると閉じて確定）。線は基本的に水平・垂直に吸着し、水平垂直から約12°以上マウスを動かすと自由な角度になります。Altを押している間は吸着なし、Shiftで強制的に水平垂直。描いたあとも頂点を動かすと同様に吸着します。<br>
@@ -247,7 +254,7 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 </aside>
 <aside id="ffw" class="hide">
 <div class="bmh"><b>記入項目</b><span id="ffn" class="hint" style="padding:0;background:none;border:0"></span><button id="ffx" title="閉じる">✕</button></div>
-<div class="ffo"><label>フォント <select id="ffont"></select></label><label>日付 <select id="ffdf"><option value="w">令和8年1月1日</option><option value="s">2026年1月1日</option><option value="sl">2026/1/1</option></select></label><button id="eraB" title="新元号を登録する">元号登録</button><button class="pri" id="ffrg" title="一覧にない欄：PDF上でドラッグして範囲を指定し、そのまま文字入力">範囲指定入力</button><span id="ffinf" class="hint" style="padding:0;background:none;border:0;flex-basis:100%"></span></div>
+<div class="ffo"><label>フォント <select id="ffont"></select></label><button class="fnl" title="フォントを検索・プレビューして選択（このPCにインストールされているフォントも選べます）">🔍フォント一覧</button><label>日付 <select id="ffdf"><option value="w">令和8年1月1日</option><option value="s">2026年1月1日</option><option value="sl">2026/1/1</option></select></label><button id="eraB" title="新元号を登録する">元号登録</button><button class="pri" id="ffrg" title="一覧にない欄：PDF上でドラッグして範囲を指定し、そのまま文字入力">範囲指定入力</button><span id="ffinf" class="hint" style="padding:0;background:none;border:0;flex-basis:100%"></span></div>
 <div id="ffl"></div>
 <div class="ffb"><button class="pri" id="ffsv">PDF保存</button><span class="hint" style="padding:0;background:none;border:0">入力するとPDFに反映されます。一覧にない欄は「範囲指定入力」でPDF上をドラッグして直接入力できます</span></div>
 </aside>
@@ -590,8 +597,32 @@ function writeOutline(doc,bm){const ctx=doc.context,pgs=doc.getPages(),cat=doc.c
 
 /* ===== フォント ===== */
 const FONTS={msg:["ＭＳ ゴシック","'MS Gothic','ＭＳ ゴシック','Osaka-Mono','Hiragino Kaku Gothic ProN',monospace"],msp:["ＭＳ Ｐゴシック","'MS PGothic','ＭＳ Ｐゴシック','Osaka','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif"],msm:["ＭＳ 明朝","'MS Mincho','ＭＳ 明朝','Hiragino Mincho ProN','Yu Mincho',serif"],mspm:["ＭＳ Ｐ明朝","'MS PMincho','ＭＳ Ｐ明朝','Hiragino Mincho ProN','Yu Mincho',serif"],maru:["丸ゴシック","'HGMaruGothicMPRO','HG丸ｺﾞｼｯｸM-PRO','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif"],meiryo:["メイリオ","'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif"],yug:["游ゴシック","'Yu Gothic','游ゴシック','YuGothic',sans-serif"],yum:["游明朝","'Yu Mincho','游明朝','YuMincho',serif"],arial:["Arial","Arial,'Helvetica Neue',sans-serif"],times:["Times New Roman","'Times New Roman',Times,serif"]};
-const fam=s=>s.fn&&FONTS[s.fn]?FONTS[s.fn][1]:(s.ff||FF);
+var LF=[];try{LF=JSON.parse(localStorage.getItem('pdftool_localfonts')||'[]')}catch(e){}
+const fam=s=>{const k=s.fn;if(k&&FONTS[k])return FONTS[k][1];if(k&&k.slice(0,2)==='L:')return`'${k.slice(2).replace(/'/g,'')}',${s.ff||FF}`;return s.ff||FF};
+function pdfFamCands(nm){let n=String(nm||'').replace(/^[A-Z]{6}\+/,'').replace(/(PSMT|PS|MT)$/,'').replace(/[,\-](Bold|BoldItalic|Italic|Oblique|BoldOblique|Regular|Roman|Medium|Light|Black|Heavy|Book|Semibold|DemiBold|Demi)$/i,'');
+ if(!n||/^(g_d\d|f\d+$|font$|Type3|unnamed)/i.test(n))return'';
+ const s=new Set(),add=v=>{v=String(v).trim();if(v.length>1&&v.length<48)s.add(v)};
+ add(n.replace(/-/g,' '));add(n.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/-/g,' '));add(n.replace(/-/g,''));add(n);
+ const m=n.match(/^MS-?(P?)(Gothic|Mincho)/i);if(m){const g=/goth/i.test(m[2]);add('MS '+m[1].toUpperCase()+(g?'Gothic':'Mincho'));add((m[1]?'ＭＳ Ｐ':'ＭＳ ')+(g?'ゴシック':'明朝'))}
+ return [...s].map(v=>`'${v.replace(/'/g,'')}'`).join(',')+(s.size?',':'')}
 function guessKey(n){n=n||'';if(/meiryo|メイリオ/i.test(n))return'meiryo';if(/yu\s?-?gothic|游ゴシック/i.test(n))return'yug';if(/yu\s?-?mincho|游明朝/i.test(n))return'yum';if(/pmincho|p明朝|Ｐ明朝/i.test(n))return'mspm';if(/times/i.test(n))return'times';if(/mincho|明朝|ryumin|serif|ming|song/i.test(n))return'msm';if(/pgothic|pゴシック|Ｐゴシック/i.test(n))return'msp';if(/maru|丸/i.test(n))return'maru';if(/arial|helvet/i.test(n))return'arial';if(/gothic|ゴシック|sans|kozgo|kaku/i.test(n))return'msg';return''}
+/* ===== 元PDFのフォント名 → このPCにインストールされている同じフォント =====
+   元の文字と新しく入力した文字を同じ書体にするため、PDF埋め込みのサブセットフォント（含まれる文字が限られ、再描画で消える）ではなくPCのフォントで表示する */
+var LFPS={};try{LFPS=JSON.parse(localStorage.getItem('pdftool_localfontsps')||'{}')}catch(e){}
+const fnorm=v=>String(v||'').replace(/^[A-Z]{6}\+/,'').toLowerCase().replace(/[\s\-_,・]/g,'');
+const FALIAS={hgsoeikakugothicub:'HG創英角ｺﾞｼｯｸUB',hgpsoeikakugothicub:'HGP創英角ｺﾞｼｯｸUB',hgssoeikakugothicub:'HGS創英角ｺﾞｼｯｸUB',hgmarugothicmpro:'HG丸ｺﾞｼｯｸM-PRO',hgminchoe:'HG明朝E',hgpminchoe:'HGP明朝E',hgsminchoe:'HGS明朝E',hgminchob:'HG明朝B',hgseikaishotaipro:'HG正楷書体-PRO',hggyoshotai:'HG行書体',hgpgyoshotai:'HGP行書体',hgkyokashotai:'HG教科書体',hgpkyokashotai:'HGP教科書体',hggothice:'HGｺﾞｼｯｸE',hgpgothice:'HGPｺﾞｼｯｸE',hggothicm:'HGｺﾞｼｯｸM',hgpgothicm:'HGPｺﾞｼｯｸM',hgsoeipresenceeb:'HG創英ﾌﾟﾚｾﾞﾝｽEB',bizudgothic:'BIZ UDゴシック',bizudpgothic:'BIZ UDPゴシック',bizudmincho:'BIZ UD明朝 Medium',bizudminchomedium:'BIZ UD明朝 Medium',bizudpmincho:'BIZ UDP明朝 Medium',bizudpminchomedium:'BIZ UDP明朝 Medium',uddigikyokashonr:'UD デジタル 教科書体 N-R',uddigikyokashonpr:'UD デジタル 教科書体 NP-R',msuigothic:'MS UI Gothic',meiryoui:'Meiryo UI',yugothicui:'Yu Gothic UI',yugothicmedium:'Yu Gothic Medium',yugothicregular:'Yu Gothic',yugothicbold:'Yu Gothic',yuminchoregular:'Yu Mincho',yuminchodemibold:'Yu Mincho',notosansjp:'Noto Sans JP',notoserifjp:'Noto Serif JP',notosanscjkjp:'Noto Sans CJK JP',kozgopr6n:'Kozuka Gothic Pr6N',kozminpr6n:'Kozuka Mincho Pr6N',centurygothic:'Century Gothic',century:'Century',calibri:'Calibri',cambria:'Cambria',segoeui:'Segoe UI',arialmt:'Arial',timesnewromanpsmt:'Times New Roman',couriernewpsmt:'Courier New'};
+const FIC=new Map();
+function fontInstC(n){if(!n)return false;if(FIC.has(n))return FIC.get(n);let r=false;try{r=fontInstalled(n)}catch(e){}FIC.set(n,r);return r}
+function sysFontOf(nm){const raw=String(nm||'').replace(/^[A-Z]{6}\+/,'');if(!raw||/^(g_d\d|f\d+$|font$|Type3|unnamed)/i.test(raw))return'';
+ const base=raw.replace(/[,\-](Bold|BoldItalic|Italic|Oblique|BoldOblique|Regular|Roman|Medium|Light|Black|Heavy|Book|Semibold|DemiBold|Demi|W\d)$/i,''),ks=[fnorm(raw),fnorm(base),fnorm(base.replace(/(PSMT|PS|MT)$/,''))];
+ for(const k of ks)if(LFPS[k]&&fontInstC(LFPS[k]))return LFPS[k];/* queryLocalFontsで取得したPostScript名と一致 */
+ for(const k of ks){const f=LF.find(x=>fnorm(x)===k);if(f)return f}
+ for(const k of ks)if(FALIAS[k]&&fontInstC(FALIAS[k]))return FALIAS[k];
+ for(const v of pdfFamCands(raw).split(',').map(v=>v.trim().replace(/^'|'$/g,'')).filter(Boolean))if(fontInstC(v))return v;
+ return''}
+/* フォント名 → アプリのフォント選択値（FONTSのキー、または L:フォント名） */
+function fnKeyOf(fam0){const n=fnorm(fam0);for(const k in FONTS){const L=FONTS[k][1].split(',').slice(0,2).map(v=>fnorm(v.replace(/'/g,'')));if(L.includes(n)||fnorm(FONTS[k][0])===n)return k}return'L:'+fam0}
+function pdfFontStyle(nm){const sys=sysFontOf(nm),gk=guessKey(nm);if(sys)return{fn:fnKeyOf(sys),ff:`'${sys.replace(/'/g,'')}',${gk?FONTS[gk][1]:FF}`};if(gk)return{fn:gk,ff:FONTS[gk][1]};return{fn:'',ff:null}}
 /* ===== 図形ジオメトリ ===== */
 const mc=document.createElement('canvas').getContext('2d');
 function fit(s){mc.font=`${s.it?'italic ':''}${s.bd?'bold ':''}${s.fs}px ${fam(s)}`;const L=(s.tx||' ').split('\n');s.w=Math.max(...L.map(l=>mc.measureText(l).width),s.fs*.5);s.h=s.fs*((s.lh||1.2)*(L.length-1)+1.2)}
@@ -727,7 +758,7 @@ function lavUp(){const v=+$('#la').value;$('#lav').textContent=Math.round(v)+'%'
 function favUp(){const v=+$('#fa').value,a=v*v/100;$('#fav').textContent=v<=0?'なし':(a<10?(Math.round(a*10)/10):Math.round(a))+'%'}
 function syncP(){const sh=cur(),s=sh||D,ty=s.ty;$('#sc').value=s.sc;$('#fc').value=s.fc;$('#fa').value=Math.sqrt(s.ty==='pline'?(s.ao===undefined?1:s.ao):s.fa)*100;favUp();$('#la').value=(s.lo===undefined?1:s.lo)*100;lavUp();$('#sw').value=s.sw;$('#tc').value=s.tc||D.tc;
  const tx=TXT.includes(ty),dm=ty==='dim'||ty==='meas';$('#tcw').style.display=tx&&ty!=='text'?'':'none';$('#txw').style.display=tx||dm?'':'none';$('#txa').style.display=tx?'':'none';
- if(tx||dm)$('#fs').value=Math.round(s.fs);if(tx)$('#lh').value=s.lh||1.2;if(tx)$('#tx').value=s.tx||'';$('#fnw').style.display=tx?'':'none';if(tx){$('#fnt').value=s.fn||'';$('#bdb').classList.toggle('on',!!s.bd);$('#itb').classList.toggle('on',!!s.it)}$('#sgw').style.display=ty==='meas'?'':'none';if(ty==='meas')$('#sg').checked=s.seg!==false;
+ if(tx||dm)$('#fs').value=Math.round(s.fs);if(tx)$('#lh').value=s.lh||1.2;if(tx)$('#tx').value=s.tx||'';$('#fnw').style.display=tx?'':'none';if(tx){setFnVal('#fnt',s.fn||'');$('#bdb').classList.toggle('on',!!s.bd);$('#itb').classList.toggle('on',!!s.it)}$('#sgw').style.display=ty==='meas'?'':'none';if(ty==='meas')$('#sg').checked=s.seg!==false;
  $('#urw').style.display=sh?'':'none';$('#url').value=sh?(s.url||''):'';fitH()}
 function lenMsg(d){const m=mmOf(d.pi);if(!m)return;const p=[...d.p,d.cur].filter(Boolean);let L=0;for(let i=1;i<p.length;i++)L+=len(p[i-1],p[i]);msg((d.t==='mperi'||d.t==='marea'&&p.length>2?'周囲 ':'距離 ')+fmtL((d.t==='mperi'||d.t==='marea')&&p.length>2?(L+len(p[p.length-1],p[0]))*m:L*m))}
 function down(e,i){if(e.button||tool==='bucket'||tool==='ffill')return;closeIE();const P=E.pages[i],p=pt(e,i),t=e.target.dataset||{};curPg=i;if(tool==='frange'){frDown(e,i,p,t);return}
@@ -806,7 +837,7 @@ function lineEnd(p){const s=shapes.find(x=>x.id===lnd.id),L=lnd;lnd=null;
  if(s){s.p=[s.p[0],p];if(len(s.p[0],s.p[1])<3){shapes=shapes.filter(x=>x!==s);sel=null}else tool='select'}drawAll();syncRib();syncP()}
 function lineCancel(){if(!lnd)return;const id=lnd.id;lnd=null;shapes=shapes.filter(x=>x.id!==id);if(sel===id)sel=null;drawAll();syncP()}
 function up(){snapMk=null;if(mq&&mq.fr){const m=mq;mq=null;drawAll();frEnd(m);return}if(mq&&!mq.wait){if(mq.moved)mqEnd(mq.cur);else if(mq.pt==='mouse'){mq.wait=true;msg('範囲の反対側でもう一度クリックすると範囲が確定します（Escで取消）')}else{mq=null;drawAll()}return}if(lnd){if(lnd.moved){const s=shapes.find(x=>x.id===lnd.id);lineEnd(lnd.box?(lnd.cur||lnd.s):(s&&s.p?s.p[1]:lnd.s))}return}if(drag&&drag.k==='dp'){const q=draft&&draft.cur;drag=null;if(draft&&draft.pend&&q){draft.pend=0;polyAdd(draft.pi,q)}return}
-if(!drag)return;if(drag.k==='ol'||drag.k==='tl'){drag=null;return}if(drag.k==='m'&&drag.was&&!drag.mv&&lastPT!=='mouse'){const s1=cur();if(s1&&TXT.includes(s1.ty)){drag=null;drawAll();syncP();pendIE=[s1,false];return}}
+if(!drag)return;if(drag.k==='ol'||drag.k==='tl'){drag=null;return}if(drag.k==='m'&&!drag.mv&&tool==='tedit'){const s2=cur();if(s2&&s2.ty==='text'){drag=null;drawAll();syncP();if(lastPT==='mouse')setTimeout(()=>openIE(s2,false,true),0);else pendIE=[s2,false];return}}if(drag.k==='m'&&drag.was&&!drag.mv&&lastPT!=='mouse'){const s1=cur();if(s1&&TXT.includes(s1.ty)){drag=null;drawAll();syncP();pendIE=[s1,false];return}}
 if(drag.k==='hl'){const r=hlr;hlr=null;drag=null;drawAll();if(r)finishHl(r);return}const s=cur();let after=null;
  if(drag.k==='m'&&drag.addv&&!drag.mv&&s&&s.p){s.p=clone(drag.o.p);if(addVtx(s,drag.addv)){drag=null;drawAll();syncP();msg('折れ点を追加しました（点をクリックすると×で削除できます）');return}}
  if(drag.k==='c'&&s){const tiny=s.p?len(s.p[0],s.p[1])<3:(s.w<3||s.h<3);if(tiny){shapes=shapes.filter(x=>x!==s);sel=null}
@@ -836,10 +867,13 @@ function bind(svg,i){svg.onpointerdown=e=>down(e,i);svg.onpointermove=e=>move(e,
 const ie=$('#ie');
 function ieBox(s){const f0=ffOf(s);if(f0)return[f0.x,f0.y,f0.w,f0.h];if(s.ty==='text')return[s.x,s.y,s.w,s.h];if(s.ty==='leader')return[s.x+2,s.y+1,s.w-4,s.h-3];return[s.x+PAD,s.y+PAD,s.w-2*PAD,s.h-2*PAD]}
 function placeIE(s){const P=E.pages[s.pg],r=P.svg.getBoundingClientRect(),k=r.width/P.w,b=ieBox(s);ie.style.cssText=`display:block;left:${r.left+b[0]*k}px;top:${r.top+b[1]*k}px;width:${Math.max(b[2]*k+6,70)}px;height:${Math.max(b[3]*k+4,s.fs*k*1.3)}px;font-size:${s.fs*k}px;line-height:${s.lh||1.2};color:${s.ty==='text'?s.sc:(s.tc||'#000')};font-family:${fam(s)};font-style:${s.it?'italic':'normal'};font-weight:${s.bd?'bold':'normal'}`}
-function openIE(s,selAll,ns){if(!s)return;closeIE();if(!ns)snap();ed=s.id;drawAll();placeIE(s);ie.value=(s.fk&&s.raw!==undefined)?s.raw:(s.tx||'');ie.focus();if(selAll)ie.select()}
+var ieT=0,teTok=0;
+function openIE(s,selAll,ns){if(!s)return;closeIE();if(!ns)snap();ed=s.id;ieT=Date.now();drawAll();placeIE(s);ie.value=(s.fk&&s.raw!==undefined)?s.raw:(s.tx||'');ie.focus();if(selAll)ie.select();if(document.activeElement!==ie){const id0=s.id;setTimeout(()=>{if(ed===id0){ie.focus();if(selAll)ie.select()}},40)}}
 function closeIE(){if(ed==null)return;const id=ed;ed=null;ie.style.display='none';fbarHide();const s=shapes.find(x=>x.id===id);if(s&&s.ty==='text'&&!s.tx.trim()){const f0=ffOf(s);shapes=shapes.filter(x=>x!==s);if(sel===id)sel=null;if(f0&&!(dpCur&&dpCur.f===f0))ffGC(s.pg,f0)}drawAll();syncP()}
 ie.oninput=()=>{const s=shapes.find(x=>x.id===ed);if(!s)return;const f0=ffOf(s);if(f0){s.raw=ie.value;s.di='';ffLayout(s,f0);ffVals()}else{s.tx=ie.value;fitBox(s)}placeIE(s);draw(s.pg);if($('#tx'))$('#tx').value=s.tx};
-ie.onblur=()=>closeIE();ie.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();ie.blur()}else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){const s=shapes.find(x=>x.id===ed),f0=s&&ffOf(s);if(f0&&f0.h<=28){e.preventDefault();ie.blur()}}e.stopPropagation()};
+/* 開いた直後（クリックの既定動作などで）フォーカスが外れた場合は閉じずに入力欄へ戻す */
+ie.onblur=e=>{const rt=e.relatedTarget;if(ed!=null&&ie.style.display!=='none'&&Date.now()-ieT<700&&!(rt&&rt!==document.body&&rt!==ie)){const id0=ed;setTimeout(()=>{if(ed===id0&&document.activeElement!==ie)ie.focus({preventScroll:true})},0);return}closeIE()};
+ie.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeIE();ie.blur()}else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){const s=shapes.find(x=>x.id===ed),f0=s&&ffOf(s);if(f0&&f0.h<=28){e.preventDefault();closeIE();ie.blur()}}e.stopPropagation()};
 
 /* ===== 元データ（PDF内の画像・図形）の検出と編集可能化 ===== */
 async function loadOps(P){if(P.ops)return P.ops;const O=pdfjsLib.OPS,ol=await P.pg.getOperatorList(),out=[],F=ol.fnArray,A=ol.argsArray,V=P.pg.view,PA=Math.max(1,(V[2]-V[0])*(V[3]-V[1]));let m=[1,0,0,1,0,0],fc=[0,0,0],lw=1,st=[],subs=[],cu=null;const sk=()=>Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2]))||1;
@@ -990,9 +1024,9 @@ async function autoFill0(p,i){const P=E.pages[i],th=+$('#th').value;msg('解析�
 
 /* ===== PDF文字の編集・ハイライト ===== */
 let hlr=null;
-async function textItems(P){if(P.ti)return P.ti;const tc=await P.pg.getTextContent(),vt=vp(P,1).transform,sc=Math.hypot(vt[0],vt[1]),out=[],fonts={},gf=n=>{if(n in fonts)return fonts[n];let f=null;try{f=P.pg.commonObjs.get(n)}catch(e){}const nm=(f&&f.name)||'';const gk=guessKey(nm),fb=gk?FONTS[gk][1]:FF;return fonts[n]={nm:nm.replace(/^[A-Z]{6}\+/,''),ff:f&&f.loadedName?`'${f.loadedName}',${fb}`:(gk?fb:null),it:!!(f&&f.italic)||/ital|obli/i.test(nm),bd:!!(f&&f.bold)||/bold|black|heavy/i.test(nm)}};
+async function textItems(P){if(P.ti)return P.ti;const tc=await P.pg.getTextContent(),vt=vp(P,1).transform,sc=Math.hypot(vt[0],vt[1]),out=[],fonts={},gf=n=>{if(n in fonts)return fonts[n];let f=null;try{f=P.pg.commonObjs.get(n)}catch(e){}const nm=(f&&f.name)||'';const st=pdfFontStyle(nm);return fonts[n]={nm:nm.replace(/^[A-Z]{6}\+/,''),ff:st.ff,fn:st.fn,it:!!(f&&f.italic)||/ital|obli/i.test(nm),bd:!!(f&&f.bold)||/bold|black|heavy/i.test(nm)}};
  for(const it of tc.items){if(!it.str)continue;const t=mul(vt,it.transform),a=Math.hypot(t[0],t[1]),h=Math.hypot(t[2],t[3]);
-  if(t[0]<=0||Math.abs(t[1])>.02*Math.abs(t[0])+.01||h<2)continue;const w=(it.width||0)*sc;const fo=gf(it.fontName);out.push({x:t[4],b:t[5],h,w:w>0?w:a*it.str.length*.5,s:it.str,nm:fo.nm,ff:fo.ff,it:fo.it||Math.abs(t[2])>.12*Math.abs(t[3]),bd:fo.bd})}
+  if(t[0]<=0||Math.abs(t[1])>.02*Math.abs(t[0])+.01||h<2)continue;const w=(it.width||0)*sc;const fo=gf(it.fontName);out.push({x:t[4],b:t[5],h,w:w>0?w:a*it.str.length*.5,s:it.str,nm:fo.nm,ff:fo.ff,fn:fo.fn,it:fo.it||Math.abs(t[2])>.12*Math.abs(t[3]),bd:fo.bd})}
  return P.ti=out}
 function lineOf(items,k){const it=items[k],L=items.filter(o=>Math.abs(o.b-it.b)<it.h*.35&&o.h>it.h*.6&&o.h<it.h*1.6).sort((a,b)=>a.x-b.x),g=it.h*.8;let l=L.indexOf(it),r=l;
  while(l>0&&L[l].x-(L[l-1].x+L[l-1].w)<g)l--;while(r<L.length-1&&L[r+1].x-(L[r].x+L[r].w)<g)r++;return L.slice(l,r+1)}
@@ -1078,16 +1112,17 @@ function textHit(items,p){let k=-1,bd=1e9;items.forEach((o,j)=>{if(p[0]>=o.x-2&&
 /* 元の文字データを白で隠して、同じ内容の文字図形を作る（選択ツールでつかんで動かす用） */
 function liftText(i,p){const P=E.pages[i];if(!P.ti)return null;const items=rmVisItems(i,P.ti);const k=textHit(items,p);if(k<0)return null;
  const L=lineOf(items,k),x0=Math.min(...L.map(o=>o.x)),x1=Math.max(...L.map(o=>o.x+o.w)),h=Math.max(...L.map(o=>o.h)),b=L.reduce((a,o)=>a+o.b,0)/L.length,str=L.map(o=>o.s).join(''),f0=items[k];
- snap();const m=mk(i,'rmtx',{x:x0-1,y:b-h*.92,w:x1-x0+2,h:h*1.16});const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:'#000000',ff:f0.ff,it:f0.it,bd:f0.bd});m.tm=s.id;fit(s);
+ snap();const m=mk(i,'rmtx',{x:x0-1,y:b-h*.92,w:x1-x0+2,h:h*1.16});const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:'#000000',ff:f0.ff,fn:f0.fn||'',it:f0.it,bd:f0.bd});m.tm=s.id;fit(s);
  sampleColor(P,x0,b-h*.95,x1-x0,h*1.3).then(c=>{if(c&&c!==s.sc){s.sc=c;drawAll()}}).catch(()=>{});return s}
-async function editText(i,p){const P=E.pages[i];curPg=i;{const t=maskAt(i,p);if(t){if(!t.none){sel=t.id;syncRib();drawAll();syncP();openIE(t,false)}return}}msg('文字を検索中…');const items=rmVisItems(i,await textItems(P));
+async function editText(i,p){const P=E.pages[i],tk=++teTok;curPg=i;{const t=maskAt(i,p);if(t){if(!t.none){sel=t.id;syncRib();drawAll();syncP();openIEg(t,false)}return}}msg('文字を検索中…');const items=rmVisItems(i,await textItems(P));
  if(!items.length)return msg('このページには文字データがありません（スキャン画像のPDFは編集できません）');
  let k=-1,bd=1e9;items.forEach((o,j)=>{if(p[0]>=o.x-2&&p[0]<=o.x+o.w+2&&p[1]>=o.b-o.h*.9-2&&p[1]<=o.b+o.h*.3+2){const d=Math.abs(p[0]-(o.x+o.w/2));if(d<bd){bd=d;k=j}}});
  if(k<0)return msg('文字の上をクリックしてください');
  const L=lineOf(items,k),x0=Math.min(...L.map(o=>o.x)),x1=Math.max(...L.map(o=>o.x+o.w)),h=Math.max(...L.map(o=>o.h)),b=L.reduce((a,o)=>a+o.b,0)/L.length,str=L.map(o=>o.s).join('');
  const f0=items[k],col=await sampleColor(P,x0,b-h*.95,x1-x0,h*1.3).catch(()=>'#000000');
+ if(tk!==teTok||tool!=='tedit'||E.pages[i]!==P||maskAt(i,p))return;/* 連続クリック時は最後のクリックだけ有効 */
  snap();const m=mk(i,'rmtx',{x:x0-1,y:b-h*.92,w:x1-x0+2,h:h*1.16});
- const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:col,ff:f0.ff,it:f0.it,bd:f0.bd});m.tm=s.id;fit(s);sel=s.id;syncRib();drawAll();syncP();msg(`文字を編集してください（元フォント「${f0.nm||'不明'}」に合わせています。元の文字はPDFから取り除いています。Escで確定、空にすると削除。フォント変更は上のツールバー）`);openIE(s,true,true)}
+ const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:col,ff:f0.ff,fn:f0.fn||'',it:f0.it,bd:f0.bd});m.tm=s.id;fit(s);sel=s.id;syncRib();drawAll();syncP();msg(`文字を編集してください（元フォント「${f0.nm||'不明'}」→「${f0.fn?fnName(f0.fn):'標準'}」で表示。元の文字はPDFから取り除いています。Escで確定、空にすると削除。フォント変更は上のツールバー）`);ffOpenIE(s,true)}
 async function ensureLum(P){if(P.lum)return;const S0=Math.max(1.6,Math.min(4,Math.sqrt(16e6/(P.w*P.h)))),v=vp(P,S0),c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await P.pg.render({canvasContext:x,viewport:v}).promise;
  const d=x.getImageData(0,0,c.width,c.height).data,l=new Uint8Array(c.width*c.height);for(let k=0,j=0;k<l.length;k++,j+=4)l[k]=d[j]*.3+d[j+1]*.59+d[j+2]*.11;P.lum=l;P.lw=c.width;P.lh=c.height;P.mk=null}
 /* スキャン等：ドラッグ範囲内の「インク（暗い画素）」を行ごとに検出して文字範囲にフィット */
@@ -1172,7 +1207,38 @@ function ffTap(e,i){const P=E.pages[i];if(!P)return;const p=pt(e,i),id=e.target.
  openField(i,f,true)}
 /* ===== 範囲指定入力・フォント自動判定・日付カレンダー ===== */
 var ffFn='',ffDf='w',dpCur=null;try{ffDf=localStorage.getItem('pdftool_datefmt')||'w'}catch(e){}
-$('#ffont').innerHTML='<option value="">自動（PDFから判定）</option>'+Object.keys(FONTS).map(k=>`<option value="${k}">${FONTS[k][0]}</option>`).join('');
+const fnName=k=>FONTS[k]?FONTS[k][0]:(k&&k.slice(0,2)==='L:'?k.slice(2):'標準'),qa=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function setFnVal(sel,v){const el=$(sel);if(!el)return;if(v&&![...el.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=fnName(v);el.appendChild(o)}el.value=v||''}
+/* このPCで見つかったフォント（許可不要の自動検出 DF ＋ queryLocalFonts／手入力 LF） */
+const PROBE=['BIZ UDゴシック','BIZ UDPゴシック','BIZ UD明朝 Medium','BIZ UDP明朝 Medium','UD デジタル 教科書体 N-R','UD デジタル 教科書体 NP-R','UD デジタル 教科書体 NK-R','HG創英角ｺﾞｼｯｸUB','HGP創英角ｺﾞｼｯｸUB','HGS創英角ｺﾞｼｯｸUB','HG丸ｺﾞｼｯｸM-PRO','HG明朝E','HGP明朝E','HG明朝B','HG正楷書体-PRO','HG行書体','HGP行書体','HG教科書体','HGP教科書体','HGｺﾞｼｯｸE','HGPｺﾞｼｯｸE','HGｺﾞｼｯｸM','HGPｺﾞｼｯｸM','HG創英ﾌﾟﾚｾﾞﾝｽEB','HGP創英ﾌﾟﾚｾﾞﾝｽEB','HG創英角ﾎﾟｯﾌﾟ体','HGP創英角ﾎﾟｯﾌﾟ体','MS UI Gothic','Meiryo UI','Yu Gothic UI','Yu Gothic Medium','Yu Gothic Light','游ゴシック Medium','Noto Sans JP','Noto Serif JP','Noto Sans CJK JP','Source Han Sans JP','源ノ角ゴシック JP','M PLUS 1p','Kosugi Maru','小塚ゴシック Pr6N','小塚明朝 Pr6N','Hiragino Sans','ヒラギノ角ゴシック','Hiragino Kaku Gothic ProN','Hiragino Mincho ProN','ヒラギノ明朝 ProN','Hiragino Maru Gothic ProN','Osaka','IPAGothic','IPAMincho','IPAexGothic','IPAexMincho','TakaoGothic','VL Gothic','Calibri','Cambria','Candara','Century','Century Gothic','Segoe UI','Segoe Print','Segoe Script','Verdana','Tahoma','Trebuchet MS','Georgia','Garamond','Book Antiqua','Bookman Old Style','Courier New','Consolas','Lucida Console','Impact','Comic Sans MS','Franklin Gothic Medium','Gill Sans MT','Palatino Linotype','Rockwell','Bahnschrift','Helvetica','Helvetica Neue','Avenir','Futura','Optima','Menlo','Roboto','Open Sans','Lato'];
+var DF=null;function detectFonts(){if(DF)return DF;DF=[];const own=new Set(Object.values(FONTS).flatMap(v=>[v[0],...v[1].split(',').slice(0,2).map(x=>x.replace(/'/g,'').trim())]));for(const n of PROBE)if(!own.has(n)&&fontInstC(n))DF.push(n);return DF}
+const pcFonts=()=>{const m=new Map();[...detectFonts(),...LF,...shapes.filter(x=>x.fn&&x.fn.slice(0,2)==='L:').map(x=>x.fn.slice(2))].forEach(n=>{const k=fnorm(n);if(!m.has(k))m.set(k,n)});return[...m.values()].sort((a,b)=>a.localeCompare(b,'ja'))};
+function fillFontSel(){const PF=pcFonts();[['#fnt','自動（元のフォント／標準）'],['#ffont','自動（PDFから判定）']].forEach(([sel,first])=>{const el=$(sel);if(!el)return;const v=el.value;el.innerHTML=`<option value="">${first}</option><optgroup label="標準フォント">`+Object.keys(FONTS).map(k=>`<option value="${k}" style="font-family:${qa(FONTS[k][1])}">${FONTS[k][0]}</option>`).join('')+'</optgroup>'+(PF.length?`<optgroup label="このPCのフォント（${PF.length}種）">`+PF.map(n=>`<option value="L:${qa(n)}" style="font-family:'${qa(n.replace(/'/g,''))}'">${esc(n)}</option>`).join('')+'</optgroup>':'');setFnVal(sel,v)})}
+const saveLF=()=>{try{localStorage.setItem('pdftool_localfonts',JSON.stringify(LF));localStorage.setItem('pdftool_localfontsps',JSON.stringify(LFPS))}catch(e){}};
+/* フォント一覧が増えたら、文字データのフォント対応付けをやり直す */
+function refontPages(){FIC.clear();E.pages.forEach(P=>{if(P.ti){P.ti=null;P.fnd=undefined}})}
+function fontInstalled(n){const c=document.createElement('canvas').getContext('2d'),tx='abcdefghijklmnopqrstuvwxyz0123456789あいうえお漢字ＭＳ',w=f=>(c.font='40px '+f,c.measureText(tx).width);return['monospace','serif','sans-serif'].some(b=>w(`'${n}',${b}`)!==w(b))}
+async function loadLocalFonts(){if(!window.queryLocalFonts){msg('このブラウザはPC内フォントの一覧取得に未対応です（Chrome／Edgeで利用可）。「＋名前で追加」でフォント名を入力してください');return}
+ try{msg('PC内のフォントを読み込み中…（許可の確認が出たら「許可」を押してください）');const fs=await window.queryLocalFonts(),set=new Set(fs.map(f=>f.family));if(!fs.length)throw Object.assign(Error('フォントを取得できませんでした'),{name:'NotAllowedError'});LFPS={};fs.forEach(f=>{if(f.postscriptName)LFPS[fnorm(f.postscriptName)]=f.family;if(f.fullName)LFPS[fnorm(f.fullName)]=f.family});LF=[...set].sort((a,b)=>a.localeCompare(b,'ja'));saveLF();refontPages();fillFontSel();fpRender();msg(`このPCのフォント ${LF.length}種を読み込みました（フォント欄の「このPCのフォント」から選べます）`)}
+ catch(e){msg(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'フォントの読み取りが許可されませんでした。アドレスバー左のアイコン→サイトの設定→「フォント」を許可してください（file:// では使えない場合があります。その時は「＋名前で追加」を使ってください）':'フォント取得エラー: '+(e.message||e))}}
+function addLocalFont(){const n=(prompt('このPCにインストールされているフォント名を入力してください（例: BIZ UDPゴシック）')||'').trim();if(!n)return;if(!fontInstalled(n)&&!confirm(`「${n}」はこのPCで見つかりませんでした。それでも追加しますか？`))return;if(!LF.includes(n)){LF.push(n);LF.sort((a,b)=>a.localeCompare(b,'ja'));saveLF();refontPages()}FIC.delete(n);fillFontSel();fpRender();msg(`「${n}」を追加しました`);return n}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.fnl,.fna');if(!el)return;if(el.classList.contains('fnl'))fpOpen(el,el.closest('#fnw')?'#fnt':'#ffont');else addLocalFont()});
+/* ===== フォント選択パネル（検索・書体プレビュー付き） ===== */
+let fpT=null;const fp=document.createElement('div');fp.id='fpk';fp.innerHTML=`<div class="fph"><input type="search" id="fpq" placeholder="フォント名で検索（例: ゴシック, BIZ, HG）"><button id="fpx" title="閉じる">✕</button></div><div class="fpb"><button id="fpload" title="このPCにインストールされている全フォントを読み込みます（Chrome／Edge。初回のみ許可）">💻PC内の全フォントを読み込む</button><button id="fpadd" title="フォント名を入力して追加">＋名前で追加</button><label><input type="text" id="fps" value="あア亜 Abc 123" title="プレビューする文字"></label></div><div id="fpl"></div>`;document.body.append(fp);
+function fpItems(){const PF=pcFonts(),cur=fpT&&$(fpT.sel).value;return[{v:'',n:fpT&&fpT.sel==='#ffont'?'自動（PDFから判定）':'自動（元のフォント／標準）',f:FF,g:''},...Object.keys(FONTS).map(k=>({v:k,n:FONTS[k][0],f:FONTS[k][1],g:'標準フォント'})),...PF.map(n=>({v:'L:'+n,n,f:`'${n.replace(/'/g,'')}',${FF}`,g:`このPCのフォント（${PF.length}種）`}))].map(o=>(o.on=o.v===cur,o))}
+function fpRender(){if(!fpT||fp.style.display!=='block')return;const q=fnorm($('#fpq').value),smp=esc($('#fps').value||'あア亜 Abc 123');let g0=null,h='';
+ for(const o of fpItems()){if(q&&!fnorm(o.n).includes(q))continue;if(o.g!==g0){g0=o.g;if(o.g)h+=`<div class="fpg">${o.g}</div>`}h+=`<div class="fpi${o.on?' on':''}" data-v="${qa(o.v)}"><span class="fpn">${esc(o.n)}</span><span class="fpv" style="font-family:${qa(o.f)}">${smp}</span></div>`}
+ if(!LF.length)h+=`<div class="fpg" style="font-weight:normal">一覧に無いフォントは「💻PC内の全フォントを読み込む」または「＋名前で追加」で追加できます</div>`;
+ $('#fpl').innerHTML=h||'<div class="fpg">該当するフォントがありません</div>'}
+function fpOpen(btn,sel){fpT={sel};fp.style.display='block';const r=btn.getBoundingClientRect(),W=Math.min(380,innerWidth-16);fp.style.width=W+'px';fp.style.left=Math.max(8,Math.min(r.left,innerWidth-W-8))+'px';const top=r.bottom+4,H=Math.min(460,innerHeight-top-8);if(H<220){fp.style.top=Math.max(8,r.top-Math.min(460,r.top-12)-4)+'px';fp.style.maxHeight=Math.min(460,r.top-12)+'px'}else{fp.style.top=top+'px';fp.style.maxHeight=H+'px'}$('#fpq').value='';fpRender();$('#fpq').focus({preventScroll:true});
+ if(!LF.length&&window.queryLocalFonts&&navigator.permissions)navigator.permissions.query({name:'local-fonts'}).then(st=>{if(st.state==='granted')loadLocalFonts()}).catch(()=>{})}
+const fpClose=()=>{fp.style.display='none';fpT=null};
+function fpPick(v){if(!fpT)return;const sel=fpT.sel,el=$(sel);setFnVal(sel,v);if(sel==='#fnt'){if(cur())snap();el.dispatchEvent(new Event('input',{bubbles:true}))}else el.dispatchEvent(new Event('change',{bubbles:true}));fpClose();msg(`フォント「${fnName(v)}」を設定しました`)}
+$('#fpq').oninput=fpRender;$('#fps').oninput=fpRender;$('#fpx').onclick=fpClose;$('#fpload').onclick=()=>loadLocalFonts();$('#fpadd').onclick=()=>{const n=addLocalFont();if(n)fpPick('L:'+n)};
+$('#fpl').addEventListener('click',e=>{const it=e.target.closest('.fpi');if(it)fpPick(it.dataset.v)});
+fp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')fpClose();else if(e.key==='Enter'&&e.target.id==='fpq'){const it=$('#fpl .fpi');if(it)fpPick(it.dataset.v)}});
+addEventListener('pointerdown',e=>{if(fp.style.display==='block'&&!fp.contains(e.target)&&!(e.target.closest&&e.target.closest('.fnl')))fpClose()},true);
+fillFontSel();
 $('#ffdf').value=ffDf;$('#dpf').value=ffDf;
 const ffFieldOf=s=>{if(!s||!s.fk)return null;const P=E.pages[s.pg];return P&&(P.fl||[]).find(f=>ffKey(f)===s.fk)||null},ffOf=s=>s&&s.dg?null:ffFieldOf(s);
 /* --- フォント：ページ内で最も多く使われているフォント／欄の近くの項目名のフォントから判定 --- */
@@ -1180,7 +1246,7 @@ function ffDom(P){if(!P.ti)return null;if(P.fnd!==undefined)return P.fnd;const g
 function ffFontOf(P,f){const it=P.ti||[];let best=null,bd=1e9;
  for(const o of it){const cy=o.b-o.h*.35;let d=1e9;if(cy>f.y-2&&cy<f.y+f.h+2&&o.x+o.w<=f.x+3)d=f.x-(o.x+o.w);else if(o.b<=f.y+2&&o.b>f.y-50&&o.x<f.x+f.w&&o.x+o.w>f.x)d=f.y-o.b+150;if(d<bd){bd=d;best=o}}
  if(!best||bd>500)best=ffDom(P);
- return{key:best?guessKey(best.nm):'',nm:best&&best.nm||'',h:best?best.h:0}}
+ return{key:best?(best.fn||guessKey(best.nm)):'',nm:best&&best.nm||'',h:best?best.h:0}}
 function ffStyle(s,P,f){const d=ffFontOf(P,f);s.fn=ffFn||d.key||'';s.it=0;s.bd=0;if(d.h)s.fsd=Math.max(8,Math.min(18,Math.round(d.h*.9*2)/2))}
 function ffInfo(){const el=$('#ffinf');if(!el)return;const P=E.pages[Math.min(curPg,E.pages.length-1)];if(!P){el.textContent='';return}
  if(!P.ti||!P.ti.length){el.textContent='文字データが無いPDFのため、標準フォントで入力します';return}
@@ -1240,7 +1306,7 @@ function ffApplyDate(pi,f,iso){const key=ffKey(f),P=E.pages[pi];shapes=shapes.fi
   let fs=Math.max(7,Math.min(f.hh*.95,20));s.fs=fs;fit(s);while(s.w>g[1]-g[0]-1&&fs>6){fs-=.5;s.fs=fs;fit(s)}s.x=(g[0]+g[1])/2-s.w/2;s.y=f.b-fs*.95});
  drawAll();syncP()}
 /* --- 入力中のミニツールバー（日付ボタン・フォント表示） --- */
-function fbarShow(i,f,s){const b=$('#fbar'),P=E.pages[i],r=P.svg.getBoundingClientRect(),k=r.width/P.w;b.style.display='flex';const w=b.offsetWidth||200;let L=Math.max(4,Math.min(r.left+f.x*k,innerWidth-w-4)),T=r.top+f.y*k-b.offsetHeight-6;if(T<4)T=r.top+(f.y+f.h)*k+6;b.style.left=L+'px';b.style.top=T+'px';$('#fbf').textContent='フォント：'+(FONTS[s.fn]?FONTS[s.fn][0]:'標準')}
+function fbarShow(i,f,s){const b=$('#fbar'),P=E.pages[i],r=P.svg.getBoundingClientRect(),k=r.width/P.w;b.style.display='flex';const w=b.offsetWidth||200;let L=Math.max(4,Math.min(r.left+f.x*k,innerWidth-w-4)),T=r.top+f.y*k-b.offsetHeight-6;if(T<4)T=r.top+(f.y+f.h)*k+6;b.style.left=L+'px';b.style.top=T+'px';$('#fbf').textContent='フォント：'+fnName(s.fn)}
 function fbarHide(){const b=document.getElementById('fbar');if(b)b.style.display='none'}
 $('#fbar').onpointerdown=e=>e.preventDefault();$('#fbar').onmousedown=e=>e.preventDefault();
 $('#fbd').onclick=()=>{const a=ffAct;if(a)showDate(a.pi,a.f)};
