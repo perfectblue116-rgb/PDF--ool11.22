@@ -299,7 +299,7 @@ peri:'M5 18V8l7-4 7 4v10z',area:'<path d="M5 18V8l7-4 7 4v10z" fill="currentColo
 merge:'M4 4h8v10H4zM12 10h8v10h-8z',split:'M12 3v18M3 6h6v12H3zM15 6h6v12h-6z',a3:'M3 5h7v14H3zM14 5h7v14h-7zM11 12h2',
 lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v3',comp:'M4 4l6 6M10 5v5H5M20 4l-6 6M14 5v5h5M4 20l6-6M10 19v-5H5M20 20l-6-6M14 19v-5h5',bm:'M6 3h12v18l-6-5-6 5z',
 zin:'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16 16l5 5M8 10.5h5M10.5 8v5',zout:'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16 16l5 5M8 10.5h5',
-tedit:'M4 6h11M9.5 6v9M12 21l1-4 7-7 3 3-7 7z',hl:'M4 21h16M8 15l8-8 3 3-8 8H8z',stamp:'M9 4h6v6l3 3v2H6v-2l3-3zM5 20h14',xls:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',thumb:'<rect x="4" y="3" width="7" height="8"/><rect x="13" y="3" width="7" height="8"/><rect x="4" y="13" width="7" height="8"/><rect x="13" y="13" width="7" height="8"/>',plus:'M12 5v14M5 12h14',form:'M4 4h16v16H4zM4 10h16M10 10v10',marq:'<rect x="4" y="4" width="16" height="16" stroke-dasharray="3 2"/><path d="M9 9l6 6M15 9l-6 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
+tedit:'M4 6h11M9.5 6v9M12 21l1-4 7-7 3 3-7 7z',hl:'M4 21h16M8 15l8-8 3 3-8 8H8z',copy:'<rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',stamp:'M9 4h6v6l3 3v2H6v-2l3-3zM5 20h14',xls:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',thumb:'<rect x="4" y="3" width="7" height="8"/><rect x="13" y="3" width="7" height="8"/><rect x="4" y="13" width="7" height="8"/><rect x="13" y="13" width="7" height="8"/>',plus:'M12 5v14M5 12h14',form:'M4 4h16v16H4zM4 10h16M10 10v10',marq:'<rect x="4" y="4" width="16" height="16" stroke-dasharray="3 2"/><path d="M9 9l6 6M15 9l-6 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
 IC.imgc='M4 5h11v8H4zM4 11l3-3 3 3 2-2M17 9l3 3-3 3M20 12h-8M4 19h16';
 IC.ellipse='<ellipse cx="12" cy="12" rx="9" ry="6"/>';
 IC.cad='M4 4h10l6 6v10H4zM14 4v6h6M8 15l2-3 2 2 3-4';
@@ -318,8 +318,8 @@ const FF="'Hiragino Sans','Yu Gothic',Meiryo,sans-serif",PAD=4,
 const ROT=[['a:rotl','左90°','rotL'],['a:rotr','右90°','rotR'],['a:rotal','全頁 左','rotL'],['a:rotar','全頁 右','rotR']];
 const TABS=[['home','ホーム'],['cm','注釈'],['ms','測定'],['pg','整理'],['vw','表示']];
 const RB={
- home:[['ファイル',[['a:open','開く','open'],['a:save','PDF保存','save']]],['編集',[['a:undo','元に戻す','undo'],['a:redo','やり直し','redo'],['a:del','削除','del']]],['選択',[['t:select','選択','sel'],['t:marq','範囲選択','marq'],['a:orig','元データも選択','orig']]],['PDF文字',[['t:tedit','文字編集','tedit'],['t:hl','ハイライト','hl']]],['スタンプ',[['a:stamp','スタンプ','stamp'],['a:stadd','登録','image']]],['ページ回転(表示ページ)',ROT],['パネル',[['a:tht','サムネイル','thumb'],['a:bmt','しおり','bm']]],['記入欄',[['a:fft','記入欄パネル','form'],['t:ffill','枠をタップ','form'],['t:frange','範囲指定入力','tbox']]],['CAD',[['a:cad','PDFからCAD変換','cad'],['a:dwg','DWGからJWW変換','cad']]]],
- cm:[['テキスト',[['t:text','テキスト','text'],['t:tbox','枠付テキスト','tbox'],['t:callout','吹き出し','callout'],['t:leader','引き出し線','leader']]],['図形',[['t:rect','矩形','rect'],['t:ellipse','〇（円）','ellipse'],['t:line','直線','line'],['t:arrow','矢印','arrow'],['t:poly','多角形','poly'],['t:pline','ポリライン','pline'],['t:cloud','雲形','cloud'],['t:bucket','塗りつぶし','bucket']]],['PDF文字',[['t:tedit','文字編集','tedit'],['t:hl','ハイライト','hl']]],['選択',[['t:marq','範囲選択','marq']]],['画像',[['t:image','画像挿入','image']]],['スタンプ',[['a:stamp','スタンプ','stamp'],['a:stadd','登録','image']]],['リンク',[['a:link','リンク設定','link'],['t:linkarea','範囲リンク','linkarea']]],['重ね順',[['a:top','最前面','top'],['a:up','前面','up'],['a:down','背面','down'],['a:bot','最背面','bot']]]],
+ home:[['ファイル',[['a:open','開く','open'],['a:save','PDF保存','save']]],['編集',[['a:undo','元に戻す','undo'],['a:redo','やり直し','redo'],['a:del','削除','del']]],['選択',[['t:select','選択','sel'],['t:marq','範囲選択','marq'],['a:orig','元データも選択','orig']]],['PDF文字',[['t:tedit','文字編集','tedit'],['t:hl','ハイライト','hl'],['t:tcopy','文字コピー','copy']]],['スタンプ',[['a:stamp','スタンプ','stamp'],['a:stadd','登録','image']]],['ページ回転(表示ページ)',ROT],['パネル',[['a:tht','サムネイル','thumb'],['a:bmt','しおり','bm']]],['記入欄',[['a:fft','記入欄パネル','form'],['t:ffill','枠をタップ','form'],['t:frange','範囲指定入力','tbox']]],['CAD',[['a:cad','PDFからCAD変換','cad'],['a:dwg','DWGからJWW変換','cad']]]],
+ cm:[['テキスト',[['t:text','テキスト','text'],['t:tbox','枠付テキスト','tbox'],['t:callout','吹き出し','callout'],['t:leader','引き出し線','leader']]],['図形',[['t:rect','矩形','rect'],['t:ellipse','〇（円）','ellipse'],['t:line','直線','line'],['t:arrow','矢印','arrow'],['t:poly','多角形','poly'],['t:pline','ポリライン','pline'],['t:cloud','雲形','cloud'],['t:bucket','塗りつぶし','bucket']]],['PDF文字',[['t:tedit','文字編集','tedit'],['t:hl','ハイライト','hl'],['t:tcopy','文字コピー','copy']]],['選択',[['t:marq','範囲選択','marq']]],['画像',[['t:image','画像挿入','image']]],['スタンプ',[['a:stamp','スタンプ','stamp'],['a:stadd','登録','image']]],['リンク',[['a:link','リンク設定','link'],['t:linkarea','範囲リンク','linkarea']]],['重ね順',[['a:top','最前面','top'],['a:up','前面','up'],['a:down','背面','down'],['a:bot','最背面','bot']]]],
  ms:[['縮尺',[['t:scale','寸法設定','scale']]],['測定',[['t:dim','寸法','dim'],['t:mdist','距離','dist'],['t:mperi','周囲','peri'],['t:marea','面積','area']]]],
  pg:[['ツール',[['s:mg','結合','merge'],['s:sp','分割','split'],['s:a3','A4→A3','a3'],['s:cp','圧縮','comp'],['s:ic','画像変換','imgc'],['s:pw','パスワード','lock'],['s:xl','Excel変換','xls'],['a:cad','PDFからCAD変換','cad'],['a:dwg','DWGからJWW変換','cad'],['a:fft','記入欄パネル','form'],['t:ffill','枠をタップして入力','form'],['a:tht','サムネイル','thumb'],['a:bmt','しおり','bm']]],['ページ回転(表示ページ)',ROT]],
  vw:[['パネル',[['a:tht','サムネイル','thumb'],['a:bmt','しおり','bm']]],['ズーム',[['a:zin','拡大','zin'],['a:zout','縮小','zout'],['a:zfit','幅に合わせる','fit']]],['ヘルプ',[['a:help','操作説明','help']]]]};
@@ -330,7 +330,7 @@ function syncRib(){document.querySelectorAll('.tab').forEach(b=>b.classList.togg
  $('#pages').classList.toggle('cs',tool!=='select');document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',(b.dataset.p==='th'&&thOpen)||(b.dataset.p==='bm'&&bmOpen)));document.querySelectorAll('#rib .rb[data-i="a:tht"]').forEach(b=>b.classList.toggle('on',thOpen))}
 function setTab(k){tab=k;buildRib();if(k!=='pg')showSec('ed')}
 function showSec(id){sec=id;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));syncRib();fitH()}
-function setTool(v){if(draft&&!draft.k)finish();lineCancel();mq=null;if(v!=='marq')msel=new Set();showSec('ed');draft=null;ot=null;closeIE();$('#cal').style.display='none';if(v==='image'){$('#imgf').click();return}tool=v;syncRib();drawAll();syncP();if(v==='ffill')ffEnter();if(v==='frange')frEnter()}
+function setTool(v){if(draft&&!draft.k)finish();lineCancel();mq=null;if(v!=='marq')msel=new Set();showSec('ed');draft=null;ot=null;closeIE();$('#cal').style.display='none';if(v==='image'){$('#imgf').click();return}tool=v;if(v!=='tcopy'){tcSel=null;tcTxt=''}else msg('文字コピー：文字をクリック（1行）またはドラッグで範囲選択すると、その文字をクリップボードにコピーします（Ctrl+Cでも可）');syncRib();drawAll();syncP();if(v==='ffill')ffEnter();if(v==='frange')frEnter()}
 const ZMAX=64,ZMIN=.5,setZm=()=>{$('#zm').value=Math.round(1000*Math.log(z/ZMIN)/Math.log(ZMAX/ZMIN))},zoomBy=f=>{z=Math.min(ZMAX,Math.max(ZMIN,z*f));setZm();setZ()};
 const ACT={fft:()=>ffToggle(),tht:()=>thToggle(),stamp:()=>stToggle(),stadd:()=>{stToggle(true);$('#stf').click()},bmt:()=>bmToggle(),open:()=>{showSec('ed');$('#edf').click()},save:()=>run(doExport),undo:()=>unde(),redo:()=>rede(),del:()=>delS(),
  orig:()=>{pickOrig=!pickOrig;ot=null;drawAll();syncRib();msg(pickOrig?'元データの選択：オン（図形が無い所をクリックでPDF内の画像・図形を選択）':'元データの選択：オフ')},
@@ -721,6 +721,7 @@ function draw(i){updFab();const P=E.pages[i];if(!P)return;let h='';shapes.filter
  if(mq&&mq.pi===i){const x1=Math.min(mq.s[0],mq.cur[0]),y1=Math.min(mq.s[1],mq.cur[1]);h+=`<rect x="${x1}" y="${y1}" width="${Math.abs(mq.cur[0]-mq.s[0])}" height="${Math.abs(mq.cur[1]-mq.s[1])}" fill="#2f7bff" fill-opacity=".1" stroke="#2f7bff" stroke-width="${1.5/z}" stroke-dasharray="${5/z}" pointer-events="none"/>`}
  if(ot&&ot.pg===i)h+=`<rect x="${ot.x}" y="${ot.y}" width="${ot.w}" height="${ot.h}" fill="#2f7bff" fill-opacity=".08" stroke="#2f7bff" stroke-width="${1.5/z}" stroke-dasharray="${5/z}" pointer-events="none"/>`;
  if(snapMk&&snapMk.pi===i&&(draft||drag)){const q=snapMk.p,r=7/z;h+=`<g pointer-events="none" stroke="#ff7a00" stroke-width="${1.6/z}" fill="none"><circle cx="${q[0]}" cy="${q[1]}" r="${r}"/><path d="M${q[0]-r*1.5} ${q[1]}H${q[0]+r*1.5}M${q[0]} ${q[1]-r*1.5}V${q[1]+r*1.5}"/></g>`}
+  if(tcSel&&tcSel.pi===i)tcSel.rects.forEach(q=>{h+=`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="#2563eb" fill-opacity=".3" pointer-events="none"/>`});
   if(hlr&&hlr.pi===i)h+=`<rect x="${hlr.x}" y="${hlr.y}" width="${hlr.w}" height="${hlr.h}" fill="${D.fc}" fill-opacity=".25" stroke="${D.fc}" stroke-dasharray="${4/z}" stroke-width="${1/z}" pointer-events="none"/>`;
  if(draft&&draft.pi===i&&draft.k){const pts=[...draft.p,draft.cur].filter(Boolean),c=draft.k==='scale'?'#2563eb':D.sc;h+=(pts.length>1?`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${Math.max(1.2,D.sw*.7)}" stroke-linecap="round" stroke-dasharray="0.01 ${Math.max(1.2,D.sw*.7)*2.6}" pointer-events="none"/>`:'')+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${6/z}" fill="#fff" fill-opacity=".5" stroke="${c}" stroke-width="${1.6/z}" pointer-events="none"/><circle cx="${q[0]}" cy="${q[1]}" r="${1.4/z}" fill="${c}" pointer-events="none"/>`).join('')}
  else if(draft&&draft.pi===i){const pts=[...draft.p,draft.cur].filter(Boolean),cl=['poly','marea'].includes(draft.t);h+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="${cl&&D.fa>0?D.fc:'none'}" fill-opacity="${D.fa*.6}" stroke="${D.sc}" stroke-width="${D.sw}" pointer-events="none"/>`+draft.p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${3/z}" fill="#2f7bff" pointer-events="none"/>`).join('')+(['poly','mperi','marea'].includes(draft.t)&&draft.p.length>=3?`<circle cx="${draft.p[0][0]}" cy="${draft.p[0][1]}" r="${(CO?28:14)/z}" fill="${draft.cur&&len(draft.cur,draft.p[0])<(CO?28:14)/z?'#ff7a0055':'none'}" stroke="#ff7a00" stroke-width="${1.6/z}" stroke-dasharray="${4/z} ${3/z}" pointer-events="none"/>`:'')}
@@ -779,6 +780,7 @@ function down(e,i){if(e.button||tool==='bucket'||tool==='ffill')return;closeIE()
  if(tool==='scale'){draft.p=[a,b];draft.cur=null;draft.wait=1;$('#cal').style.display='';$('#calv').focus();msg('2点間の実寸法(mm)を入力して「設定」を押してください');draw(i);return}
  snap();const fz=16,n0=[(b[1]-a[1])/L0,-(b[0]-a[0])/L0],sg=(n0[1]>.001||(Math.abs(n0[1])<=.001&&n0[0]<0))?-1:1,g=fz*.9+4,s=mk(i,'dim',{p:[a,b],fs:fz,sw:Math.max(2,D.sw||2),d:36*sg,off:[n0[0]*sg*g,n0[1]*sg*g]});draft=null;sel=s.id;tool='select';syncRib();drawAll();syncP();return}
  if(tool==='tedit'){editText(i,p);return}
+ if(tool==='tcopy'){tcSel=null;tcTxt='';hlr={pi:i,x:p[0],y:p[1],w:0,h:0,a:p};drag={k:'tc',pi:i,s:p};P.svg.setPointerCapture(e.pointerId);drawAll();return}
  if(tool==='hl'){hlr={pi:i,x:p[0],y:p[1],w:0,h:0,a:p};drag={k:'hl',pi:i,s:p};P.svg.setPointerCapture(e.pointerId);return}
  if(tool==='text'){snap();const s=mk(i,'text',{x:p[0],y:p[1],tx:'テキスト',fs:D.fs,sc:'#000000',bd:1});fit(s);tool='select';done(s);openIEg(s,true);return}
  if(tool==='image'&&pend){snap();const w=pend[0]&&pend[0].fw?P.w*pend[0].fw:Math.min(160,P.w*.3);let x=p[0],y=p[1],rh=0,s;for(const m of pend){const h=w*m.r;if(x+w>P.w&&x>p[0]){x=p[0];y+=rh+10;rh=0}s=mk(i,'image',{x,y,w,h,k:m.k});x+=w+10;rh=Math.max(rh,h)}pend=null;return done(s)}
@@ -817,7 +819,7 @@ function showMulti(x,y){cmS=false;cmId=null;cmPick=false;const n=msel.size;
 function delMulti(){if(!msel.size)return;snap();const n=msel.size;shapes=shapes.map(s=>msel.has(s.id)?(s.ty==='orig'?{id:uid++,pg:s.pg,ty:'rect',x:s.ox,y:s.oy,w:s.ow,h:s.oh,sc:'#ffffff',fc:'#ffffff',fa:1,sw:0,tc:'#000000',fs:18,tx:'',oi:s.oi}:null):s).filter(Boolean);msel=new Set();sel=null;drawAll();syncP();msg(n+'個の図形を削除しました（元に戻す／Ctrl+Zで復元できます）')}
 function move(e,i){if(mq&&mq.pi===i){mq.cur=pt(e,i);if(len(mq.s,mq.cur)*z>6)mq.moved=true;draw(i);return}if(lnd&&lnd.pi===i){let p=pt(e,i);const s=shapes.find(x=>x.id===lnd.id);if(s&&lnd.box&&e.shiftKey&&s.ty==='ellipse')p=sqP(lnd.s,p);if(s){lnd.cur=p;if(lnd.box)setBox(s,lnd.s,p);else s.p=[lnd.s,e.shiftKey?ortho(lnd.s,p):p];if(len(lnd.s,p)*z>6)lnd.moved=true;draw(i)}return}
  if(draft&&draft.pi===i&&!draft.wait){const p=pt(e,i),l=draft.p[draft.p.length-1];draft.cur=draft.t==='pline'?snapPl(i,p,e,l):(e.shiftKey&&l?ortho(l,p):p);if(draft.t&&draft.t!=='poly'&&draft.t!=='pline')lenMsg(draft);draw(i);return}
- if(drag&&drag.k==='hl'&&drag.pi===i){const p=pt(e,i);hlr={pi:i,x:Math.min(drag.s[0],p[0]),y:Math.min(drag.s[1],p[1]),w:Math.abs(p[0]-drag.s[0]),h:Math.abs(p[1]-drag.s[1]),a:drag.s,b:p};draw(i);return}
+ if(drag&&(drag.k==='hl'||drag.k==='tc')&&drag.pi===i){const p=pt(e,i);hlr={pi:i,x:Math.min(drag.s[0],p[0]),y:Math.min(drag.s[1],p[1]),w:Math.abs(p[0]-drag.s[0]),h:Math.abs(p[1]-drag.s[1]),a:drag.s,b:p};draw(i);return}
  if(!drag||drag.pi!==i)return;if(drag.k==='tl'){const q=pt(e,i);if(len(drag.s,q)*z<=3)return;const s0=liftText(i,drag.s);if(!s0){drag=null;return}sel=s0.id;drag={k:'m',s:drag.s,o:clone(s0),pi:i,mv:1};syncRib();drawAll();syncP()}if(drag.k==='ol'){const q=pt(e,i);if(len(drag.s,q)*z<=3)return;const s0=ot&&ot.pg===i?lift():null;if(!s0){drag=null;return}drag={k:'m',s:drag.s,o:clone(s0),pi:i,mv:1};drawAll();syncP()}const p=pt(e,i),s=cur();if(!s)return;
  if(drag.k==='c'){if(s.p)s.p=[drag.s,e.shiftKey?ortho(drag.s,p):p];else if(s.ty==='callout'||s.ty==='leader')leadPlace(s,drag.s,p);else{s.x=Math.min(drag.s[0],p[0]);s.y=Math.min(drag.s[1],p[1]);s.w=Math.abs(p[0]-drag.s[0]);s.h=Math.abs(p[1]-drag.s[1])}}
  else if(drag.k==='m'){let dx=p[0]-drag.s[0],dy=p[1]-drag.s[1];const o=drag.o;if(Math.hypot(dx,dy)*z>3)drag.mv=1;if(s.ty==='dim'&&!e.altKey){if(drag.ax===undefined&&Math.hypot(dx,dy)*z>6)drag.ax=Math.abs(dx)>=Math.abs(dy)?0:1;if(drag.ax===0)dy=0;else if(drag.ax===1)dx=0;else{dx=0;dy=0}}if(s.p)s.p=o.p.map(q=>[q[0]+dx,q[1]+dy]);else{s.x=o.x+dx;s.y=o.y+dy}if(o.tip)s.tip=[o.tip[0]+dx,o.tip[1]+dy]}
@@ -838,7 +840,7 @@ function lineEnd(p){const s=shapes.find(x=>x.id===lnd.id),L=lnd;lnd=null;
 function lineCancel(){if(!lnd)return;const id=lnd.id;lnd=null;shapes=shapes.filter(x=>x.id!==id);if(sel===id)sel=null;drawAll();syncP()}
 function up(){snapMk=null;if(mq&&mq.fr){const m=mq;mq=null;drawAll();frEnd(m);return}if(mq&&!mq.wait){if(mq.moved)mqEnd(mq.cur);else if(mq.pt==='mouse'){mq.wait=true;msg('範囲の反対側でもう一度クリックすると範囲が確定します（Escで取消）')}else{mq=null;drawAll()}return}if(lnd){if(lnd.moved){const s=shapes.find(x=>x.id===lnd.id);lineEnd(lnd.box?(lnd.cur||lnd.s):(s&&s.p?s.p[1]:lnd.s))}return}if(drag&&drag.k==='dp'){const q=draft&&draft.cur;drag=null;if(draft&&draft.pend&&q){draft.pend=0;polyAdd(draft.pi,q)}return}
 if(!drag)return;if(drag.k==='ol'||drag.k==='tl'){drag=null;return}if(drag.k==='m'&&!drag.mv&&tool==='tedit'){const s2=cur();if(s2&&s2.ty==='text'){drag=null;drawAll();syncP();if(lastPT==='mouse')setTimeout(()=>openIE(s2,false,true),0);else pendIE=[s2,false];return}}if(drag.k==='m'&&drag.was&&!drag.mv&&lastPT!=='mouse'){const s1=cur();if(s1&&TXT.includes(s1.ty)){drag=null;drawAll();syncP();pendIE=[s1,false];return}}
-if(drag.k==='hl'){const r=hlr;hlr=null;drag=null;drawAll();if(r)finishHl(r);return}const s=cur();let after=null;
+if(drag.k==='tc'){const r=hlr;hlr=null;drag=null;drawAll();if(r)finishTc(r);return}if(drag.k==='hl'){const r=hlr;hlr=null;drag=null;drawAll();if(r)finishHl(r);return}const s=cur();let after=null;
  if(drag.k==='m'&&drag.addv&&!drag.mv&&s&&s.p){s.p=clone(drag.o.p);if(addVtx(s,drag.addv)){drag=null;drawAll();syncP();msg('折れ点を追加しました（点をクリックすると×で削除できます）');return}}
  if(drag.k==='c'&&s){const tiny=s.p?len(s.p[0],s.p[1])<3:(s.w<3||s.h<3);if(tiny){shapes=shapes.filter(x=>x!==s);sel=null}
   else{if(s.ty==='callout'||s.ty==='leader'){fitBox(s);after=s}
@@ -1035,6 +1037,22 @@ async function sampleColor(P,x,y,w,h){const sc=Math.min(4,2400/Math.max(w,h,1)),
  for(const th of[100,170]){const bins={};let best=null;for(let i=0;i<d.length;i+=4){const r=d[i],gg=d[i+1],b=d[i+2];if(Math.min(r,gg,b)>th)continue;const key=(r>>5)<<6|(gg>>5)<<3|(b>>5),o=bins[key]||(bins[key]={n:0,r:0,g:0,b:0});o.n++;o.r+=r;o.g+=gg;o.b+=b;if(!best||o.n>best.n)best=o}
   if(best&&best.n>=3)return'#'+[best.r,best.g,best.b].map(t=>Math.round(t/best.n).toString(16).padStart(2,'0')).join('')}
  return'#000000'}
+
+/* 元PDFの擬似太字（フォント名に Bold が無く、文字の縁取りで太く見せている等）対策：
+   実際に描画した文字の線の太さ（面積÷輪郭長×2）から太字かどうかを判定する。罫線などの長い直線は除外 */
+async function sampleBold(P,x,y,w,h){try{
+ const sc=Math.max(1,Math.min(6,64/Math.max(h,1))),W=Math.max(1,Math.ceil(w*sc)),H=Math.max(1,Math.ceil(h*sc));if(W*H>6e6)return false;
+ const v=P.pg.getViewport({scale:sc,rotation:(P.pg.rotate+P.rot)%360,offsetX:-x*sc,offsetY:-y*sc}),c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,W,H);await P.pg.render({canvasContext:g,viewport:v}).promise;
+ const d=g.getImageData(0,0,W,H).data,ink=new Uint8Array(W*H),lim=Math.round(1.6*h*sc);
+ for(let i=0,j=0;i<ink.length;i++,j+=4)if(d[j]*.3+d[j+1]*.59+d[j+2]*.11<140)ink[i]=1;
+ const cut=new Uint8Array(W*H);/* 長すぎる縦横の連続インク（罫線）を除外 */
+ for(let yy=0;yy<H;yy++){let s=-1;for(let xx=0;xx<=W;xx++){const on=xx<W&&ink[yy*W+xx];if(on&&s<0)s=xx;if(!on&&s>=0){if(xx-s>lim)for(let k=s;k<xx;k++)cut[yy*W+k]=1;s=-1}}}
+ for(let xx=0;xx<W;xx++){let s=-1;for(let yy=0;yy<=H;yy++){const on=yy<H&&ink[yy*W+xx];if(on&&s<0)s=yy;if(!on&&s>=0){if(yy-s>lim)for(let k=s;k<yy;k++)cut[k*W+xx]=1;s=-1}}}
+ let A=0,B=0;const at=(xx,yy)=>xx>=0&&yy>=0&&xx<W&&yy<H&&ink[yy*W+xx]&&!cut[yy*W+xx];
+ for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){if(!at(xx,yy))continue;A++;if(!at(xx-1,yy)||!at(xx+1,yy)||!at(xx,yy-1)||!at(xx,yy+1))B++}
+ if(A<30||!B)return false;
+ return 2*A/B/(h*sc)>.105}catch(e){return false}}
 /* ===== 元の文字をPDFの中身から消す（白い四角で隠さない／PDFelement方式） =====
    文字を動かす・書き換えると「rmtx」（見えない削除指定）を作り、そのページの描画命令のうち
    範囲内の文字表示命令だけを非表示（3 Tr）にしたページで表示・保存する。図形や他の文字はそのまま。 */
@@ -1113,16 +1131,16 @@ function textHit(items,p){let k=-1,bd=1e9;items.forEach((o,j)=>{if(p[0]>=o.x-2&&
 function liftText(i,p){const P=E.pages[i];if(!P.ti)return null;const items=rmVisItems(i,P.ti);const k=textHit(items,p);if(k<0)return null;
  const L=lineOf(items,k),x0=Math.min(...L.map(o=>o.x)),x1=Math.max(...L.map(o=>o.x+o.w)),h=Math.max(...L.map(o=>o.h)),b=L.reduce((a,o)=>a+o.b,0)/L.length,str=L.map(o=>o.s).join(''),f0=items[k];
  snap();const m=mk(i,'rmtx',{x:x0-1,y:b-h*.92,w:x1-x0+2,h:h*1.16});const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:'#000000',ff:f0.ff,fn:f0.fn||'',it:f0.it,bd:f0.bd});m.tm=s.id;fit(s);
- sampleColor(P,x0,b-h*.95,x1-x0,h*1.3).then(c=>{if(c&&c!==s.sc){s.sc=c;drawAll()}}).catch(()=>{});return s}
+ sampleColor(P,x0,b-h*.95,x1-x0,h*1.3).then(c=>{if(c&&c!==s.sc){s.sc=c;drawAll()}}).catch(()=>{});if(!s.bd)sampleBold(P,x0,b-h*.95,x1-x0,h*1.3).then(t=>{if(t&&!s.bd){s.bd=1;fit(s);drawAll()}});return s}
 async function editText(i,p){const P=E.pages[i],tk=++teTok;curPg=i;{const t=maskAt(i,p);if(t){if(!t.none){sel=t.id;syncRib();drawAll();syncP();openIEg(t,false)}return}}msg('文字を検索中…');const items=rmVisItems(i,await textItems(P));
  if(!items.length)return msg('このページには文字データがありません（スキャン画像のPDFは編集できません）');
  let k=-1,bd=1e9;items.forEach((o,j)=>{if(p[0]>=o.x-2&&p[0]<=o.x+o.w+2&&p[1]>=o.b-o.h*.9-2&&p[1]<=o.b+o.h*.3+2){const d=Math.abs(p[0]-(o.x+o.w/2));if(d<bd){bd=d;k=j}}});
  if(k<0)return msg('文字の上をクリックしてください');
  const L=lineOf(items,k),x0=Math.min(...L.map(o=>o.x)),x1=Math.max(...L.map(o=>o.x+o.w)),h=Math.max(...L.map(o=>o.h)),b=L.reduce((a,o)=>a+o.b,0)/L.length,str=L.map(o=>o.s).join('');
- const f0=items[k],col=await sampleColor(P,x0,b-h*.95,x1-x0,h*1.3).catch(()=>'#000000');
+ const f0=items[k],col=await sampleColor(P,x0,b-h*.95,x1-x0,h*1.3).catch(()=>'#000000'),bdk=(f0.bd||await sampleBold(P,x0,b-h*.95,x1-x0,h*1.3))?1:0;
  if(tk!==teTok||tool!=='tedit'||E.pages[i]!==P||maskAt(i,p))return;/* 連続クリック時は最後のクリックだけ有効 */
  snap();const m=mk(i,'rmtx',{x:x0-1,y:b-h*.92,w:x1-x0+2,h:h*1.16});
- const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:col,ff:f0.ff,fn:f0.fn||'',it:f0.it,bd:f0.bd});m.tm=s.id;fit(s);sel=s.id;syncRib();drawAll();syncP();msg(`文字を編集してください（元フォント「${f0.nm||'不明'}」→「${f0.fn?fnName(f0.fn):'標準'}」で表示。元の文字はPDFから取り除いています。Escで確定、空にすると削除。フォント変更は上のツールバー）`);ffOpenIE(s,true)}
+ const s=mk(i,'text',{x:x0,y:b-h*.95,tx:str,fs:Math.round(h*10)/10,sc:col,ff:f0.ff,fn:f0.fn||'',it:f0.it,bd:bdk});m.tm=s.id;fit(s);sel=s.id;syncRib();drawAll();syncP();msg(`文字を編集してください（元フォント「${f0.nm||'不明'}」→「${f0.fn?fnName(f0.fn):'標準'}」で表示。元の文字はPDFから取り除いています。Escで確定、空にすると削除。フォント変更は上のツールバー）`);ffOpenIE(s,true)}
 async function ensureLum(P){if(P.lum)return;const S0=Math.max(1.6,Math.min(4,Math.sqrt(16e6/(P.w*P.h)))),v=vp(P,S0),c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await P.pg.render({canvasContext:x,viewport:v}).promise;
  const d=x.getImageData(0,0,c.width,c.height).data,l=new Uint8Array(c.width*c.height);for(let k=0,j=0;k<l.length;k++,j+=4)l[k]=d[j]*.3+d[j+1]*.59+d[j+2]*.11;P.lum=l;P.lw=c.width;P.lh=c.height;P.mk=null}
 /* スキャン等：ドラッグ範囲内の「インク（暗い画素）」を行ごとに検出して文字範囲にフィット */
@@ -1146,6 +1164,26 @@ async function finishHl(r){const i=r.pi,P=E.pages[i];curPg=i;let items=[];try{it
  if(!rects.length&&!tiny){msg('文字を認識中…');try{rects=await inkRects(P,r)}catch(e){console.error(e)}}
  if(!rects.length)return msg(tiny?'文字の上をクリック、または文字を囲むようにドラッグしてください':'範囲内に文字が見つかりませんでした');
  snap();rects.forEach(q=>mk(i,'rect',{x:q[0],y:q[1],w:q[2],h:q[3],sc:D.fc,fc:D.fc,fa:1,sw:0,hl:1}));sel=null;drawAll();syncP();msg('蛍光ペンを引きました（文字範囲に自動フィット）。色は「塗り」、図形を選んで「透過」で濃さを変更できます')}
+
+
+/* ===== 文字コピー：PDFの文字・追加した文字をドラッグ（またはクリックで1行）で選んでコピー ===== */
+var tcSel=null,tcTxt='';
+async function finishTc(r){const i=r.pi,P=E.pages[i];curPg=i;let items=[];try{items=rmVisItems(i,await textItems(P))}catch(e){}
+ const a=r.a,bq=r.b||r.a,tiny=r.w<4&&r.h<4,rects=[],out=[];
+ const xa=Math.min(a[0],bq[0]),xb=Math.max(a[0],bq[0]),y0=Math.min(a[1],bq[1]),y1=Math.max(a[1],bq[1]);
+ if(tiny){const k=textHit(items,a);if(k>=0){const L=lineOf(items,k),mn=Math.min(...L.map(o=>o.x)),mx=Math.max(...L.map(o=>o.x+o.w)),h=Math.max(...L.map(o=>o.h)),b=L.reduce((t,o)=>t+o.b,0)/L.length;out.push({b,x:mn,t:L.map(o=>o.s).join('')});rects.push([mn,b-h*.88,mx-mn,h*1.1])}}
+ else{const dh=Math.max(y1-y0,2),cand=items.filter(o=>{const t=o.b-o.h*.88,bt=o.b+o.h*.22,ov=Math.min(bt,y1)-Math.max(t,y0);return ov>=.4*Math.min(bt-t,dh)}).sort((p,q)=>p.b-q.b),cl=[];
+  cand.forEach(o=>{const c=cl.find(c=>Math.abs(c.b-o.b)<o.h*.35&&Math.abs(c.h-o.h)<c.h*.4);if(c)c.it.push(o);else cl.push({b:o.b,h:o.h,it:[o]})});
+  cl.forEach(c=>{c.it.sort((p,q)=>p.x-q.x);let mn=1e9,mx=-1e9,t=1e9,bt=-1e9,str='',pe=null;c.it.forEach(o=>{const len=o.s.length,cw=o.w/len,s0=Math.min(len,Math.max(0,Math.round((xa-o.x)/cw))),e0=Math.min(len,Math.max(0,Math.round((xb-o.x)/cw)));
+   if(e0>s0){if(pe!==null&&o.x+s0*cw-pe>o.h*.8)str+=' ';str+=o.s.slice(s0,e0);pe=o.x+e0*cw;mn=Math.min(mn,o.x+s0*cw);mx=Math.max(mx,o.x+e0*cw);t=Math.min(t,o.b-o.h*.88);bt=Math.max(bt,o.b+o.h*.22)}});
+   if(mx>mn&&str){out.push({b:c.b,x:mn,t:str});rects.push([mn,t,mx-mn,bt-t])}})}
+ /* 追加した文字・枠付テキストなど（元の文字を書き換えたものを含む） */
+ shapes.forEach(s=>{if(s.pg!==i||!s.tx||!String(s.tx).trim()||typeof s.x!=='number'||typeof s.w!=='number'||typeof s.h!=='number')return;if(s.ty!=='text'&&!(typeof TXT!=='undefined'&&TXT.includes(s.ty)))return;
+  const hit=tiny?(a[0]>=s.x&&a[0]<=s.x+s.w&&a[1]>=s.y&&a[1]<=s.y+s.h):(s.x<xb&&s.x+s.w>xa&&s.y<y1&&s.y+s.h>y0);if(hit){out.push({b:s.y+s.h/2,x:s.x,t:String(s.tx)});rects.push([s.x,s.y,s.w,s.h])}});
+ if(!out.length){tcSel=null;tcTxt='';drawAll();return msg(tiny?'文字の上をクリック、または文字を囲むようにドラッグしてください':'範囲内に文字データが見つかりませんでした（スキャン画像のPDFは文字を選べません）')}
+ out.sort((p,q)=>p.b-q.b||p.x-q.x);tcTxt=out.map(o=>o.t).join('\n');tcSel={pi:i,rects};drawAll();
+ const ok=await xlCopy(tcTxt);msg(ok?`${tcTxt.replace(/\n/g,'').length}文字をコピーしました（続けて別の範囲も選べます）`:'選択しました。Ctrl+Cでコピーできます')}
+function copySel(){if(window.getSelection&&String(getSelection()).trim())return false;let t='';if(tool==='tcopy'&&tcTxt)t=tcTxt;else{const s=cur();if(s&&s.tx&&String(s.tx).trim())t=String(s.tx)}if(!t)return false;xlCopy(t).then(ok=>msg(ok?'文字をコピーしました':'コピーに失敗しました'));return true}
 
 /* ===== 記入欄の自動分析（文字データのあるPDF）と入力 ===== */
 async function findFields(P){if(P.fl)return P.fl;if(P.flp)return P.flp;
@@ -1348,7 +1386,7 @@ function delS(){if(ot)lift();const s=cur();if(!s)return;snap();
  else{shapes=shapes.filter(x=>x!==s);sel=null}drawAll();syncP()}
 function unde(){if(undo.length){redo.push(JSON.stringify(shapes));shapes=JSON.parse(undo.pop());if(!cur())sel=null;ot=null;drawAll();syncP();ffVals()}}
 function rede(){if(redo.length){undo.push(JSON.stringify(shapes));shapes=JSON.parse(redo.pop());if(!cur())sel=null;ot=null;drawAll();syncP();ffVals()}}
-addEventListener('keydown',e=>{const g=e.target.tagName;if(g==='INPUT'||g==='TEXTAREA')return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();unde()}else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||e.key==='Z')){e.preventDefault();rede()}else if(sec!=='ed')return;else if(e.key==='Delete'||e.key==='Backspace'){if(msel.size)delMulti();else delS()}else if(e.key==='Enter')finish();else if(e.key==='Escape'){mq=null;msel=new Set();hideMenu();lineCancel();draft=null;ot=null;$('#cal').style.display='none';tool='select';syncRib();drawAll()}});
+addEventListener('keydown',e=>{const g=e.target.tagName;if(g==='INPUT'||g==='TEXTAREA')return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();unde()}else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||e.key==='Z')){e.preventDefault();rede()}else if((e.ctrlKey||e.metaKey)&&(e.key==='c'||e.key==='C')&&copySel()){e.preventDefault()}else if(sec!=='ed')return;else if(e.key==='Delete'||e.key==='Backspace'){if(msel.size)delMulti();else delS()}else if(e.key==='Enter')finish();else if(e.key==='Escape'){tcSel=null;tcTxt='';mq=null;msel=new Set();hideMenu();lineCancel();draft=null;ot=null;$('#cal').style.display='none';tool='select';syncRib();drawAll()}});
 
 /* ===== プロパティ ===== */
 const PM={sc:v=>({sc:v}),fc:v=>({fc:v}),fa:v=>({fa:Math.pow(v/100,2)}),sw:v=>({sw:Math.max(0,+v)}),la:v=>({lo:Math.max(0,Math.min(1,v/100))}),fs:v=>({fs:Math.max(4,+v||4)}),lh:v=>({lh:Math.max(.5,Math.min(5,+v||1.2))}),tx:v=>({tx:v}),tc:v=>({tc:v}),url:v=>({url:v.trim()}),fnt:v=>({fn:v})};
