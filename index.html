@@ -724,6 +724,7 @@ function draw(i){updFab();const P=E.pages[i];if(!P)return;let h='';shapes.filter
  if(mq&&mq.pi===i){const x1=Math.min(mq.s[0],mq.cur[0]),y1=Math.min(mq.s[1],mq.cur[1]);h+=`<rect x="${x1}" y="${y1}" width="${Math.abs(mq.cur[0]-mq.s[0])}" height="${Math.abs(mq.cur[1]-mq.s[1])}" fill="#2f7bff" fill-opacity=".1" stroke="#2f7bff" stroke-width="${1.5/z}" stroke-dasharray="${5/z}" pointer-events="none"/>`}
  if(ot&&ot.pg===i)h+=`<rect x="${ot.x}" y="${ot.y}" width="${ot.w}" height="${ot.h}" fill="#2f7bff" fill-opacity=".08" stroke="#2f7bff" stroke-width="${1.5/z}" stroke-dasharray="${5/z}" pointer-events="none"/>`;
  if(snapMk&&snapMk.pi===i&&(draft||drag)){const q=snapMk.p,r=7/z;h+=`<g pointer-events="none" stroke="#ff7a00" stroke-width="${1.6/z}" fill="none"><circle cx="${q[0]}" cy="${q[1]}" r="${r}"/><path d="M${q[0]-r*1.5} ${q[1]}H${q[0]+r*1.5}M${q[0]} ${q[1]-r*1.5}V${q[1]+r*1.5}"/></g>`}
+  if(allEdit&&tool==='select'&&sec==='ed')h+=editOutlines(i);
   if(tcSel&&tcSel.pi===i)tcSel.rects.forEach(q=>{h+=`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="#2563eb" fill-opacity=".3" pointer-events="none"/>`});
   if(hlr&&hlr.pi===i)h+=`<rect x="${hlr.x}" y="${hlr.y}" width="${hlr.w}" height="${hlr.h}" fill="${D.fc}" fill-opacity=".25" stroke="${D.fc}" stroke-dasharray="${4/z}" stroke-width="${1/z}" pointer-events="none"/>`;
  if(draft&&draft.pi===i&&draft.k){const pts=[...draft.p,draft.cur].filter(Boolean),c=draft.k==='scale'?'#2563eb':D.sc;h+=(pts.length>1?`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${Math.max(1.2,D.sw*.7)}" stroke-linecap="round" stroke-dasharray="0.01 ${Math.max(1.2,D.sw*.7)*2.6}" pointer-events="none"/>`:'')+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${6/z}" fill="#fff" fill-opacity=".5" stroke="${c}" stroke-width="${1.6/z}" pointer-events="none"/><circle cx="${q[0]}" cy="${q[1]}" r="${1.4/z}" fill="${c}" pointer-events="none"/>`).join('')}
@@ -765,7 +766,7 @@ function syncP(){const sh=cur(),s=sh||D,ty=s.ty;$('#sc').value=s.sc;$('#fc').val
  if(tx||dm)$('#fs').value=Math.round(s.fs);if(tx)$('#lh').value=s.lh||1.2;if(tx)$('#tx').value=s.tx||'';$('#fnw').style.display=tx?'':'none';if(tx){setFnVal('#fnt',s.fn||'');$('#bdb').classList.toggle('on',!!s.bd);$('#itb').classList.toggle('on',!!s.it)}$('#sgw').style.display=ty==='meas'?'':'none';if(ty==='meas')$('#sg').checked=s.seg!==false;
  $('#urw').style.display=sh?'':'none';$('#url').value=sh?(s.url||''):'';fitH()}
 function lenMsg(d){const m=mmOf(d.pi);if(!m)return;const p=[...d.p,d.cur].filter(Boolean);let L=0;for(let i=1;i<p.length;i++)L+=len(p[i-1],p[i]);msg((d.t==='mperi'||d.t==='marea'&&p.length>2?'周囲 ':'距離 ')+fmtL((d.t==='mperi'||d.t==='marea')&&p.length>2?(L+len(p[p.length-1],p[0]))*m:L*m))}
-function down(e,i){if(e.button||tool==='bucket'||tool==='ffill')return;closeIE();const P=E.pages[i],p=pt(e,i),t=e.target.dataset||{};curPg=i;if(tool==='frange'){frDown(e,i,p,t);return}
+function down(e,i){if(e.button||tool==='bucket'||tool==='ffill')return;closeIE();setTimeout(revertUnch,0);const P=E.pages[i],p=pt(e,i),t=e.target.dataset||{};curPg=i;if((allEdit||pickOrig)&&(!P.ops||!P.ti)){if(!P.ops)loadOps(P).then(()=>draw(i)).catch(()=>{});if(!P.ti)textItems(P).then(()=>draw(i)).catch(()=>{});msg('元データを解析中です…（解析後にもう一度クリックしてください）')}if(tool==='frange'){frDown(e,i,p,t);return}
  if(tool==='marq'){hideMenu();if(mq&&mq.pi===i&&mq.wait){mqEnd(p);return}msel=new Set();sel=null;ot=null;mq={pi:i,s:p,cur:p,moved:false,wait:false,pt:e.pointerType};P.svg.setPointerCapture(e.pointerId);drawAll();syncP();return}
  if(t.dv!==undefined){const s0=cur();if(s0&&s0.p&&selV&&selV.id===s0.id&&s0.p.length>(closedS(s0)?3:2)){snap();s0.p.splice(+t.dv,1);selV=null;drawAll();syncP();msg('折れ点を削除しました')}return}
  if(t.v===undefined)selV=null;
@@ -799,7 +800,7 @@ function down(e,i){if(e.button||tool==='bucket'||tool==='ffill')return;closeIE()
  else if(ot&&ot.pg===i&&p[0]>=ot.x&&p[0]<=ot.x+ot.w&&p[1]>=ot.y&&p[1]<=ot.y+ot.h){const s=lift();drag={k:'m',s:p,o:clone(s),pi:i};drawAll();syncP()}
  else{sel=null;ot=null;if(pickOrig){const mt=maskAt(i,p);if(mt&&!mt.none){sel=mt.id;snap();drag={k:'m',s:p,o:clone(mt),pi:i};drawAll();syncP();P.svg.setPointerCapture(e.pointerId);return}
   if(!P.ti)textItems(P).catch(()=>{});if(!mt&&P.ti&&textHit(P.ti,p)>=0){drag={k:'tl',s:p,pi:i};P.svg.setPointerCapture(e.pointerId);msg('文字データ：そのままドラッグで移動（文字編集ツールでクリックすると書き換え）');drawAll();syncP();return}
-  const h=hitOrig(i,p);if(h){ot={pg:i,...h};drag={k:'ol',s:p,pi:i};/* 押したまま動かせばそのまま移動 */P.svg.setPointerCapture(e.pointerId);msg('元データを選択：そのままドラッグで移動／Deleteで削除／右クリックでメニュー')}}drawAll();syncP();if(e.pointerType==='mouse'&&!ot)startPan(e);return}
+  const h=hitOrig(i,p);if(h&&allEdit){ot={pg:i,...h};const s0=lift();drag={k:'m',s:p,o:clone(s0),pi:i};P.svg.setPointerCapture(e.pointerId);msg('選択しました：ドラッグで移動／角のハンドルで拡大縮小／Deleteで削除');drawAll();syncP();return}if(h){ot={pg:i,...h};drag={k:'ol',s:p,pi:i};/* 押したまま動かせばそのまま移動 */P.svg.setPointerCapture(e.pointerId);msg('元データを選択：そのままドラッグで移動／Deleteで削除／右クリックでメニュー')}}drawAll();syncP();if(e.pointerType==='mouse'&&!ot)startPan(e);return}
  P.svg.setPointerCapture(e.pointerId)}
 function resize(s,o,hd,p){
  if(o.p&&stS(o)){const xs=o.p.map(q=>q[0]),ys=o.p.map(q=>q[1]),bx1=Math.min(...xs),bx2=Math.max(...xs),by1=Math.min(...ys),by2=Math.max(...ys),w0=bx2-bx1,h0=by2-by1,pd=plPad(o);let sx=1,sy=1,ax=bx1,ay=by1;
@@ -876,7 +877,8 @@ var ieT=0,teTok=0;
 function openIE(s,selAll,ns){if(!s)return;closeIE();if(!ns)snap();ed=s.id;ieT=Date.now();drawAll();placeIE(s);ie.value=(s.fk&&s.raw!==undefined)?s.raw:(s.tx||'');ie.focus();if(selAll)ie.select();if(document.activeElement!==ie){const id0=s.id;setTimeout(()=>{if(ed===id0){ie.focus();if(selAll)ie.select()}},40)}}
 /* 文字編集で元の文字を差し替えたが、内容・位置・書式が何も変わっていなければ、PDF本来の表示（元の太さ・書体）に戻す */
 function tsig(s){return[s.tx,Math.round(s.x*10),Math.round(s.y*10),s.fs,s.fn,s.bd?1:0,s.it?1:0,s.sc,s.lh,s.ff].join('|')}
-function revertUnch(){let ch=0;shapes.filter(s=>s.ty==='text'&&s.sg0&&s.id!==ed&&tsig(s)===s.sg0).forEach(s=>{shapes=shapes.filter(x=>x!==s&&x.tm!==s.id);if(sel===s.id)sel=null;ch=1});if(ch){drawAll();syncP()}}
+function osig(s){return[s.x,s.y,s.w,s.h].map(v=>Math.round(v*10)).join()}
+function revertUnch(){let ch=0;const dg=drag&&drag.o?drag.o.id:null;shapes.filter(s=>(s.ty==='text'&&s.sg0&&s.id!==ed&&tsig(s)===s.sg0)||(s.ty==='orig'&&s.og0&&s.id!==sel&&s.id!==dg&&osig(s)===s.og0&&!msel.has(s.id))).forEach(s=>{shapes=shapes.filter(x=>x!==s&&x.tm!==s.id);if(sel===s.id)sel=null;ch=1});if(ch){drawAll();syncP()}}
 function closeIE(){if(ed==null)return;const id=ed;ed=null;ie.style.display='none';fbarHide();const s=shapes.find(x=>x.id===id);if(s&&s.ty==='text'&&!s.tx.trim()){const f0=ffOf(s);shapes=shapes.filter(x=>x!==s);if(sel===id)sel=null;if(f0&&!(dpCur&&dpCur.f===f0))ffGC(s.pg,f0)}drawAll();syncP();revertUnch()}
 ie.oninput=()=>{const s=shapes.find(x=>x.id===ed);if(!s)return;const f0=ffOf(s);if(f0){s.raw=ie.value;s.di='';ffLayout(s,f0);ffVals()}else{s.tx=ie.value;fitBox(s)}placeIE(s);draw(s.pg);if($('#tx'))$('#tx').value=s.tx};
 /* 開いた直後（クリックの既定動作などで）フォーカスが外れた場合は閉じずに入力欄へ戻す */
@@ -923,7 +925,7 @@ async function cropRender(P,o,k){const sc=Math.min(8,Math.max(2,2600/Math.max(o.
  if(o.oi!==undefined&&P.ops){x.globalCompositeOperation='destination-in';x.drawImage(opMask(P,o,sc,Math.max(.8,sc*.12)),0,0);x.globalCompositeOperation='source-over';
   const cs=Math.min(sc,4),cv=opMask(P,o,cs,Math.max(1.5,cs*.6));imgs[k+'c']=cv.toDataURL('image/png');imgs[k]=c.toDataURL('image/png')}
  else imgs[k]=c.width*c.height>4e6?c.toDataURL('image/jpeg',.92):c.toDataURL('image/png')}
-function lift(){if(!ot)return cur();const o=ot;ot=null;snap();const P=E.pages[o.pg],k='i'+uid++,s=mk(o.pg,'orig',{x:o.x,y:o.y,w:o.w,h:o.h,ox:o.x,oy:o.y,ow:o.w,oh:o.h,k,oi:o.oi,ck:o.oi!==undefined?k+'c':undefined});sel=s.id;pl.push(cropRender(P,o,k).then(()=>draw(o.pg)));return s}
+function lift(){if(!ot)return cur();const o=ot;ot=null;snap();const P=E.pages[o.pg],k='i'+uid++,s=mk(o.pg,'orig',{x:o.x,y:o.y,w:o.w,h:o.h,ox:o.x,oy:o.y,ow:o.w,oh:o.h,k,oi:o.oi,ck:o.oi!==undefined?k+'c':undefined});s.og0=osig(s);sel=s.id;pl.push(cropRender(P,o,k).then(()=>draw(o.pg)));return s}
 function zorder(c){const s=lift()||cur();if(!s)return msg('図形を選択してください');snap();const a=shapes,i=a.indexOf(s);
  if(c==='top'){a.splice(i,1);a.push(s)}else if(c==='bot'){a.splice(i,1);a.unshift(s)}
  else{const d=c==='up'?1:-1;let j=i+d;while(j>=0&&j<a.length&&a[j].pg!==s.pg)j+=d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]}
@@ -1192,6 +1194,24 @@ async function finishTc(r){const i=r.pi,P=E.pages[i];curPg=i;let items=[];try{it
  out.sort((p,q)=>p.b-q.b||p.x-q.x);tcTxt=out.map(o=>o.t).join('\n');tcSel={pi:i,rects};drawAll();
  const ok=await xlCopy(tcTxt);msg(ok?`${tcTxt.replace(/\n/g,'').length}文字をコピーしました（続けて別の範囲も選べます）`:'選択しました。Ctrl+Cでコピーできます')}
 function copySel(){if(window.getSelection&&String(getSelection()).trim())return false;let t='';if(tool==='tcopy'&&tcTxt)t=tcTxt;else{const s=cur();if(s&&s.tx&&String(s.tx).trim())t=String(s.tx)}if(!t)return false;xlCopy(t).then(ok=>msg(ok?'文字をコピーしました':'コピーに失敗しました'));return true}
+
+
+/* ===== すべて編集：編集できる元データ（文字行・画像・図形）に水色の細い枠を表示（PDFelement風） ===== */
+function tLines(P){if(P.tl&&P.tl.k===P.ti)return P.tl.v;const it=(P.ti||[]).filter(o=>o.s&&o.s.trim()),seen=new Set(),out=[];
+ it.forEach((o,j)=>{if(seen.has(o))return;const L=lineOf(it,j);L.forEach(q=>seen.add(q));seen.add(o);const x0=Math.min(...L.map(q=>q.x)),x1=Math.max(...L.map(q=>q.x+q.w)),h=Math.max(...L.map(q=>q.h)),b=L.reduce((a,q)=>a+q.b,0)/L.length;out.push([x0-1,b-h*.9,x1-x0+2,h*1.15])});
+ P.tl={k:P.ti,v:out};return out}
+function oBoxes(P){if(P.ob&&P.ob.k===P.ops&&P.ob.r===P.rot)return P.ob.v;const vt=vp(P,1).transform,PA=P.w*P.h,out=[];
+ for(const o of P.ops||[]){const c=[[o.bb[0],o.bb[1]],[o.bb[2],o.bb[3]],[o.bb[0],o.bb[3]],[o.bb[2],o.bb[1]]].map(q=>ap(vt,q[0],q[1])),xs=c.map(q=>q[0]),ys=c.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=y1-y0;
+  if(w*h>.25*PA||(w>P.w*.9&&h>P.h*.9))continue;out.push({x:x0-1,y:y0-1,w:Math.max(w,1)+2,h:Math.max(h,1)+2,oi:o.oi})}
+ P.ob={k:P.ops,r:P.rot,v:out};return out}
+function editOutlines(i){const P=E.pages[i];if(!P)return'';
+ if(!P.ops&&!P.opl){P.opl=1;loadOps(P).then(()=>{P.opl=0;draw(i)}).catch(()=>{P.opl=0})}
+ if(!P.ti&&!P.tll){P.tll=1;textItems(P).then(()=>{P.tll=0;draw(i)}).catch(()=>{P.tll=0})}
+ const used=new Set(shapes.filter(s=>s.pg===i&&s.oi!==undefined).map(s=>s.oi)),mk0=shapes.filter(s=>s.pg===i&&s.ty==='rmtx'),sw=1/z;let h='';
+ const R=q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="none" stroke="#4da3ff" stroke-width="${sw}" pointer-events="none"/>`;
+ if(P.ops)oBoxes(P).forEach(q=>{if(!used.has(q.oi))h+=R([q.x,q.y,q.w,q.h])});
+ if(P.ti)tLines(P).forEach(q=>{const cx=q[0]+q[2]/2,cy=q[1]+q[3]/2;if(!mk0.some(m=>cx>=m.x&&cx<=m.x+m.w&&cy>=m.y&&cy<=m.y+m.h))h+=R(q)});
+ return h}
 
 /* ===== 記入欄の自動分析（文字データのあるPDF）と入力 ===== */
 async function findFields(P){if(P.fl)return P.fl;if(P.flp)return P.flp;
