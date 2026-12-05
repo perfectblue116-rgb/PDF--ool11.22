@@ -146,7 +146,7 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 #gd nav{display:flex;flex-direction:column;gap:4px;padding:10px;border-right:1px solid var(--bd);min-width:150px;overflow:auto}
 #gd nav button{text-align:left}
 #gd .ct{padding:14px 18px;overflow:auto;flex:1}
-#gd .ct h3{margin:0 0 4px}#gd .ct svg{width:100%;max-width:520px;height:auto;display:block;margin:8px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+#gd nav button,#gd .ct h3,#gd .ct h4,#gd .ct b{font-weight:800}#gd .ct h3{margin:0 0 4px}#tri{font-size:15px;color:var(--ac);font-weight:700;border:1px solid var(--bd)!important;margin-bottom:4px}#gd .ct svg{width:100%;max-width:520px;height:auto;display:block;margin:8px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
 #gd .ct ol{padding-left:22px;margin:6px 0}
 @media(max-width:620px){#gd .bd{flex-direction:column}#gd nav{flex-direction:row;border-right:0;border-bottom:1px solid var(--bd);overflow-x:auto}}
 </style></head><body>
@@ -238,8 +238,8 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 <b>サムネイル</b>：左端のアイコンまたは「ホーム／表示→サムネイル」で開閉。クリックでそのページへ移動（青枠は現在の表示範囲）、Ctrl／Shiftで複数選択し、🗑またはDeleteで削除。サムネイルをドラッグで並べ替え（複数選択して移動も可）、空白部分からドラッグで範囲選択。別のPDFをサムネイル欄へドロップすると、青線の位置にページを追加します（保存でPDFに反映）。<br>
 <b>しおり</b>：「ホーム／表示→しおり」で左にしおり欄を開閉。大項目・細目を追加し、行クリックでそのページへ移動。保存したPDFは他のPDFビューアで開いてもしおり欄が開いた状態で表示されます（結合・分割・圧縮でも引き継ぎ）。<br>
 <b>文字のフォント（PC内）</b>：フォント欄の「🔍フォント一覧」で、フォントを検索しながら実際の書体で見比べて選べます。このパソコンに入っている主なフォント（BIZ UD・HG・UDデジタル教科書体など）は自動で一覧に出ます。「💻PC内の全フォントを読み込む」を押すとインストール済みの全フォントを追加（Chrome／Edge。初回のみ許可）。一覧に無いものは「＋名前で追加」。文字編集で書き換えた文字は、元PDFのフォント名からこのPCにある同じフォントを探して表示するため、元の文字と新しく入力した文字が同じ書体になります（同じフォントがPCに無い場合はゴシック／明朝など近い書体）<br>
-<b>画像変換</b>：「整理→画像変換」で画像を選択（ドロップも可）し、①HEIC→JPEG変換／②容量を小さくする／③高画質化 を選んで「変換を実行」。結果は「PC保存」（複数はZIP）、または「PDFへ貼付」で編集画面のPDFに貼り付けできます（置く位置をクリック）。<br>
-<b>パスワード</b>：編集画面ツールバーの「🔒保存時にパスワード」にチェックして入力すると、PDF保存時にパスワード付きで保存されます。既存PDFには「整理→パスワード」から設定できます。<br>
+<b>画像変換</b>：「整理・変換→画像変換」で画像を選択（ドロップも可）し、①HEIC→JPEG変換／②容量を小さくする／③高画質化 を選んで「変換を実行」。結果は「PC保存」（複数はZIP）、または「PDFへ貼付」で編集画面のPDFに貼り付けできます（置く位置をクリック）。<br>
+<b>パスワード</b>：編集画面ツールバーの「🔒保存時にパスワード」にチェックして入力すると、PDF保存時にパスワード付きで保存されます。既存PDFには「整理・変換→パスワード」から設定できます。<br>
 <b>文字のフォント</b>：テキスト選択中のツールバーでＭＳ ゴシック／ＭＳ Ｐゴシック／ＭＳ 明朝／ＭＳ Ｐ明朝／丸ゴシック等を選択でき、B（太字）・I（斜体）にも対応します（端末に無いフォントは近い書体で表示）。<b>ポリライン</b>：「注釈→ポリライン」でクリックを重ねて折れ線を連続して描けます（ダブルクリック／Enter／右クリックで確定。iPadは画面下の「✓ 確定」、または始点・最後の点をタップ。多角形は始点をタップすると閉じて確定）。線は基本的に水平・垂直に吸着し、水平垂直から約12°以上マウスを動かすと自由な角度になります。Altを押している間は吸着なし、Shiftで強制的に水平垂直。描いたあとも頂点を動かすと同様に吸着します。<br>
 <b>直線／矢印／矩形／雲形／吹き出し／引き出し線／枠付テキスト／範囲リンク</b>：クリックした時点で表示され、マウスを動かすと広がり、もう一度クリックで確定（ドラッグでも描けます。Shiftで水平垂直、Esc／右クリックで取消）。<b>ズーム</b>：最大約6400%まで拡大でき、拡大しても表示範囲は高精細に再描画されます。<br>
 <b>ツールの継続</b>：選んだツール（文字編集・ハイライト・図形・寸法など）は、使い終わっても解除されず続けて使えます。やめるときは「選択」ボタンまたはEscキーを押します。<b>描画ツールのままでも</b>、描いた図形や選択ハンドル（□）をクリック／ドラッグすると、新しい図形は作らず移動・拡大縮小できます（図形の上から描き始めたいときはCtrlキーを押しながら）。<b>PDF文字の編集</b>：パソコンで作成したPDF（文字データあり）は、「文字編集」で文字をクリックすると元の文字を白で隠して入力欄が開きます（空にすると文字の削除）。スキャンPDFは不可。<b>ハイライト（蛍光ペン）</b>：文字をなぞる（または行をクリック）と、文字の範囲に自動フィットして蛍光ペン表示（下の文字は透けて残ります）。スキャンPDFも画像から文字範囲を検出します。色は「塗り」。<b>スタンプ</b>：「スタンプ→登録」で画像を登録し、クリックして貼り付け（登録内容はこのブラウザに保存）。<b>画像の拡大縮小</b>：四隅は縦横比固定、辺の中点は自由変形。<br>
@@ -252,14 +252,14 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 <div id="edw">
 <nav id="rail"></nav>
 <aside id="thw" class="hide">
-<div class="bmh"><b>サムネイル</b><button id="thx" title="閉じる">✕</button></div>
+<div class="bmh"><b>サムネイル</b><button id="thx" title="折りたたむ（左端の▶で再表示）">◀</button></div>
 <div id="tht"></div>
 <div id="thl" tabindex="0"></div>
 <div class="hint bmn">クリックでそのページへ移動（Ctrl／Shiftで複数選択）。別のPDFをここへドロップすると、青線の位置にページを追加します。選択して🗑または Delete で削除。</div>
 <input type="file" id="thf" accept="application/pdf" multiple hidden>
 </aside>
 <aside id="bmw" class="hide">
-<div class="bmh"><b>しおり</b><button id="bmx" title="閉じる">✕</button></div>
+<div class="bmh"><b>しおり</b><button id="bmx" title="折りたたむ（左端の▶で再表示）">◀</button></div>
 <div class="bmc">
 <div class="bmr">ページ <input type="number" id="bmpg" min="1" value="1"><button id="bmc" title="いま表示しているページ番号を入れる">表示中</button></div>
 <input type="text" id="bmt" placeholder="しおり名（Enterで追加）">
@@ -269,7 +269,7 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 <div class="hint bmn">行をクリックでそのページへ移動。選んだ行の下に追加されます。Shift+Enterで細目を追加。保存は「ホーム → PDF保存」です。</div>
 </aside>
 <aside id="ffw" class="hide">
-<div class="bmh"><b>記入項目</b><span id="ffn" class="hint" style="padding:0;background:none;border:0"></span><button id="ffx" title="閉じる">✕</button></div>
+<div class="bmh"><b>記入項目</b><span id="ffn" class="hint" style="padding:0;background:none;border:0"></span><button id="ffx" title="折りたたむ（左端の▶で再表示）">◀</button></div>
 <div class="ffo"><label>フォント <select id="ffont"></select></label><button class="fnl" title="フォントを検索・プレビューして選択（このPCにインストールされているフォントも選べます）">🔍フォント一覧</button><label>日付 <select id="ffdf"><option value="w">令和8年1月1日</option><option value="s">2026年1月1日</option><option value="sl">2026/1/1</option></select></label><button id="eraB" title="新元号を登録する">元号登録</button><button class="pri" id="ffrg" title="一覧にない欄：PDF上でドラッグして範囲を指定し、そのまま文字入力">範囲指定入力</button><span id="ffinf" class="hint" style="padding:0;background:none;border:0;flex-basis:100%"></span></div>
 <div id="ffl"></div>
 <div class="ffb"><button class="pri" id="ffsv">PDF保存</button><span class="hint" style="padding:0;background:none;border:0">入力するとPDFに反映されます。一覧にない欄は「範囲指定入力」でPDF上をドラッグして直接入力できます</span></div>
@@ -322,7 +322,7 @@ IC.cad='M4 4h10l6 6v10H4zM14 4v6h6M8 15l2-3 2 2 3-4';
 const ic=n=>{const v=IC[n]||'';return'<svg viewBox="0 0 24 24">'+(v[0]==='<'?v:`<path d="${v}"/>`)+'</svg>'};
 
 /* ===== 状態 ===== */
-let E={bytes:null,name:'',pages:[],bm:[],mm:0},z=1.25,shapes=[],sel=null,tool='select',D={sc:'#ff0000',fc:'#ffff00',fa:.5,lo:1,sw:2,fs:18,tc:'#000000',fn:'',bd:0,it:0},imgs={},draft=null,drag=null,undo=[],redo=[],uid=1,pend=null,ot=null,ed=null,pl=[],pickOrig=true,curPg=0,tab='home',bmSel=-1,sec='ed',dropPt=null,rrT=0,rrTok=0,cmS=false,bmOpen=false,thOpen=innerWidth>=700,thSel=new Set([0]),thAuto=true,thW=130,thAnchor=0,thIO=null,thT=0,thQ=Promise.resolve(),lnd=null,thDr=null,thMoved=0,thMq=null;
+let E={bytes:null,name:'',pages:[],bm:[],mm:0},z=1.25,shapes=[],sel=null,tool='select',D={sc:'#ff0000',fc:'#ffff00',fa:.5,lo:1,sw:2,fs:18,tc:'#000000',fn:'',bd:0,it:0},imgs={},draft=null,drag=null,undo=[],redo=[],uid=1,pend=null,ot=null,ed=null,pl=[],pickOrig=true,curPg=0,tab='home',bmSel=-1,sec='ed',dropPt=null,rrT=0,rrTok=0,cmS=false,bmOpen=false,thOpen=true,thSel=new Set([0]),thAuto=true,thW=130,thAnchor=0,thIO=null,thT=0,thQ=Promise.resolve(),lnd=null,thDr=null,thMoved=0,thMq=null;
 const FF="'Hiragino Sans','Yu Gothic',Meiryo,sans-serif",PAD=4,
  POLYT=['poly','pline','mdist','mperi','marea'],DRAGT=['rect','ellipse','cloud','line','arrow','callout','leader','linkarea','tbox'],TXT=['text','rect','cloud','callout','leader'],
  isB=s=>['rect','ellipse','cloud','image','text','callout','leader','orig','linkarea'].includes(s.ty),closedS=s=>s.ty==='poly'||(s.ty==='meas'&&s.mk!=='dist'),stS=s=>s.ty==='pline'||s.ty==='poly',plPad=s=>8/z+(s.sw||0)/2,
@@ -332,7 +332,7 @@ const FF="'Hiragino Sans','Yu Gothic',Meiryo,sans-serif",PAD=4,
 
 /* ===== リボン ===== */
 const ROT=[['a:rotl','左90°','rotL'],['a:rotr','右90°','rotR'],['a:rotal','全頁 左','rotL'],['a:rotar','全頁 右','rotR']];
-const TABS=[['home','ホーム'],['edit','編集'],['cm','注釈'],['ms','測定'],['pg','整理'],['vw','表示']];
+const TABS=[['home','ホーム'],['edit','編集'],['cm','注釈'],['ms','測定'],['pg','整理・変換'],['vw','表示']];
 const RB={
  home:[['ファイル',[['a:open','開く','open'],['a:save','PDF保存','save']]],['編集',[['a:undo','元に戻す','undo'],['a:redo','やり直し','redo'],['a:del','削除','del']]],['選択',[['t:select','選択','sel'],['t:marq','範囲選択','marq'],['a:orig','元データも選択','orig']]],['PDF文字',[['t:tedit','文字編集','tedit'],['t:hl','ハイライト','hl'],['t:tcopy','文字コピー','copy']]],['スタンプ',[['a:stamp','スタンプ','stamp'],['a:stadd','登録','image']]],['ページ回転(表示ページ)',ROT],['パネル',[['a:tht','サムネイル','thumb'],['a:bmt','しおり','bm']]],['記入欄',[['a:fft','記入欄パネル','form'],['t:ffill','枠をタップ','form'],['t:frange','範囲指定入力','tbox']]],['CAD',[['a:cad','PDFからCAD変換','cad'],['a:dwg','DWGからJWW変換','cad']]]],
  edit:[['編集',[['a:alled','すべて編集','tedit'],['t:text','テキスト','text'],['t:image','画像','image'],['t:linkarea','リンク','clip'],['t:tcopy','文字コピー','copy']]],['選択した元データ',[['a:del','削除','del'],['a:top','最前面','top'],['a:up','前面','up'],['a:down','背面','down'],['a:bot','最背面','bot']]],['元に戻す',[['a:undo','元に戻す','undo'],['a:redo','やり直し','redo']]]],
@@ -344,7 +344,7 @@ $('#tabb').innerHTML=TABS.map(t=>`<button class="tab" data-tab="${t[0]}">${t[1]}
 function buildRib(){$('#rib').innerHTML=RB[tab].map(g=>`<div class="grp"><div class="it">${g[1].map(b=>`<button class="rb" data-i="${b[0]}">${ic(b[2])}<span>${b[1]}</span></button>`).join('')}</div><small>${g[0]}</small></div>`).join('');syncRib();fitH()}
 function syncRib(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  document.querySelectorAll('#rib .rb').forEach(b=>{const[k,v]=b.dataset.i.split(':');b.classList.toggle('on',(k==='t'&&sec==='ed'&&v===tool)||(k==='s'&&v===sec)||(b.dataset.i==='a:orig'&&pickOrig)||(b.dataset.i==='a:alled'&&allEdit)||(b.dataset.i==='a:bmt'&&bmOpen)||(b.dataset.i==='a:fft'&&ffOpen))});
- $('#pages').classList.toggle('cs',tool!=='select');document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',(b.dataset.p==='th'&&thOpen)||(b.dataset.p==='bm'&&bmOpen)));document.querySelectorAll('#rib .rb[data-i="a:tht"]').forEach(b=>b.classList.toggle('on',thOpen))}
+ $('#pages').classList.toggle('cs',tool!=='select');document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',(b.dataset.p==='th'&&thOpen)||(b.dataset.p==='bm'&&bmOpen)));document.querySelectorAll('#rib .rb[data-i="a:tht"]').forEach(b=>b.classList.toggle('on',thOpen));if(window.triSync)triSync()}
 var allEdit=false;
 function setAllEdit(v){allEdit=!!v;if(allEdit){pickOrig=true;if(tool!=='select')setTool('select');msg('すべて編集：文字はクリックで選択・ドラッグで移動・ダブルクリックで書き換え／画像・図形などの元データもクリックで選択してドラッグで移動、Deleteで削除、角のハンドルで拡大縮小できます')}else revertUnch(1);syncRib()}
 function setTab(k){tab=k;buildRib();if(k!=='pg')showSec('ed');setAllEdit(k==='edit')}
@@ -1249,7 +1249,7 @@ async function findFields(P){if(P.fl)return P.fl;if(P.flp)return P.flp;
     const cx=x0+ww/2,cy=fy+fh/2;if(out.some(f=>cx>=f.x&&cx<=f.x+f.w&&cy>=f.y&&cy<=f.y+f.h))continue;if(out.some(f=>f.k==='l'&&Math.abs(f.y+f.h-yy)<3&&f.x<x1&&f.x+f.w>x0))continue;out.push({x:x0,y:fy,w:ww,h:fh,k:'l'})}}catch(e){}
   try{out.push(...dateFields(items))}catch(e){console.warn(e)}out.push(...(P.mf||[]));out.sort((a,b)=>a.y-b.y||a.x-b.x);P.fl=out;return out})()}
 async function ffEnter(){if(!E.pages.length)return msg('先にPDFを開いてください');msg('記入欄を分析中…');for(const P of E.pages){try{await findFields(P)}catch(e){console.warn(e)}if(tool!=='ffill')return;drawAll()}
- const n=E.pages.reduce((a,P)=>a+(P.fl?P.fl.length:0),0);msg(n?`記入欄 ${n}か所（青枠）。入力したい欄をタップ／クリックしてください。終了は「選択」またはEsc`:'記入欄を検出できませんでした（スキャンPDF、または枠・下線のないPDFの可能性があります）')}
+ const n=E.pages.reduce((a,P)=>a+(P.fl?P.fl.length:0),0);msg(n?`記入欄 ${n}か所（青枠）。入力したい欄をタップ／クリックしてください（枠が認識されない所をタップすると、その位置に新しい入力枠を作ります）。終了は「選択」またはEsc`:'記入欄を検出できませんでした（スキャンPDF、または枠・下線のないPDFの可能性があります）')}
 /* 左の「記入項目」パネル：各欄に入力するとPDF上にテキストとして反映 */
 function ffToggle(f){ffOpen=f===undefined?!ffOpen:f;if(ffOpen){if(thOpen){thOpen=false;$('#thw').classList.add('hide')}if(bmOpen){bmOpen=false;$('#bmw').classList.add('hide')}}showSec('ed');$('#ffw').classList.toggle('hide',!ffOpen);if(ffOpen)ffBuild();else ffAct=null;syncRib();fitH();drawAll();if(E.pages.length)schedRR()}
 const ffKey=f=>Math.round(f.x)+'_'+Math.round(f.y),ffClean=g=>g.map(o=>o.s).join('').replace(/\s+/g,'').slice(0,24);
@@ -1282,12 +1282,17 @@ $('#ffl').addEventListener('focusin',e=>{const w=e.target.closest('.ffi');if(!w)
 $('#ffl').addEventListener('input',e=>{const w=e.target.closest('.ffi');if(!w)return;const pi=+w.dataset.p,P=E.pages[pi],f=P&&P.fl&&P.fl[+w.dataset.f];if(!f)return;if(!ffSnap){snap();ffSnap=true}if(e.target.type==='date')ffApply(pi,f,e.target.value?fmtDate(e.target.value):'',e.target.value);else ffApply(pi,f,e.target.value)});
 $('#ffl').addEventListener('focusout',()=>setTimeout(()=>{if(ffOpen&&ffPg!==curPg&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ffl')))ffBuild()},0));
 $('#ffx').onclick=()=>ffToggle(false);$('#ffsv').onclick=()=>run(doExport);
-function ffTap(e,i){const P=E.pages[i];if(!P)return;const p=pt(e,i),id=e.target.dataset&&e.target.dataset.id,tx=id&&shapes.find(s=>s.id===+id&&s.ty==='text');
+async function ffTap(e,i){const P=E.pages[i];if(!P)return;const p=pt(e,i),id=e.target.dataset&&e.target.dataset.id,tx=id&&shapes.find(s=>s.id===+id&&s.ty==='text');
  if(tx&&tx.dg){const f0=ffFieldOf(tx);if(f0){sel=tx.id;drawAll();showDate(i,f0);return}}
  if(tx){sel=tx.id;drawAll();syncP();openIE(tx,false);return}
- const f=(P.fl||[]).find(f=>p[0]>=f.x&&p[0]<=f.x+f.w&&p[1]>=f.y&&p[1]<=f.y+f.h);if(!f)return msg('青い記入欄の上をタップしてください（欄にない箇所は「範囲指定入力」でPDF上をドラッグ）');
+ const f=(P.fl||[]).find(f=>p[0]>=f.x&&p[0]<=f.x+f.w&&p[1]>=f.y&&p[1]<=f.y+f.h);if(!f)return newFrameAt(i,p);
  const ex=shapes.find(s=>s.pg===i&&s.ty==='text'&&!s.fk&&s.x<f.x+f.w&&s.x+s.w>f.x&&s.y<f.y+f.h&&s.y+s.h>f.y);if(ex){sel=ex.id;drawAll();syncP();openIE(ex,false);return}
  openField(i,f,true)}
+/* 枠が認識されない場所をタップ／クリックしたとき、その位置に新しい入力枠を作る（フォントは元PDFの近くの文字から自動判定） */
+async function newFrameAt(i,p){const P=E.pages[i];if(!P)return;try{if(!P.ti)await textItems(P)}catch(e){}try{await findFields(P)}catch(e){}
+ const d=ffFontOf(P,{x:p[0],y:p[1],w:1,h:1}),h=Math.max(22,Math.round((d.h||12)*1.9)),w=Math.max(60,Math.min(180,P.w-p[0]-6)),f={x:Math.max(2,Math.min(p[0],P.w-w-2)),y:Math.max(2,p[1]-h/2),w,h,k:'m'};
+ (P.mf=P.mf||[]).push(f);P.fl=(P.fl||[]).concat(f).sort((a,b)=>a.y-b.y||a.x-b.x);if(ffOpen)ffBuild();openField(i,f,true);
+ msg('枠が認識されない場所に新しい入力枠を作りました。そのまま入力してください（Escで確定。大きさを指定したいときは「範囲指定入力」でドラッグ）')}
 /* ===== 範囲指定入力・フォント自動判定・日付カレンダー ===== */
 var ffFn='',ffDf='w',dpCur=null;try{ffDf=localStorage.getItem('pdftool_datefmt')||'w'}catch(e){}
 const fnName=k=>FONTS[k]?FONTS[k][0]:(k&&k.slice(0,2)==='L:'?k.slice(2):'標準'),qa=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -1408,7 +1413,7 @@ function frDown(e,i,p,t){const P=E.pages[i];hideMenu();const tx=t.id&&shapes.fin
 async function frEnd(m){const i=m.pi,P=E.pages[i];if(!P)return;
  if(!m.moved){const tx=m.tid&&shapes.find(s=>s.id===m.tid&&s.ty==='text');if(tx&&tx.dg){const f0=ffFieldOf(tx);if(f0){sel=tx.id;drawAll();showDate(i,f0);return}}
   if(tx){sel=tx.id;drawAll();syncP();openIE(tx,false);return}
-  try{await findFields(P)}catch(e){}const f=(P.fl||[]).find(g=>m.s[0]>=g.x&&m.s[0]<=g.x+g.w&&m.s[1]>=g.y&&m.s[1]<=g.y+g.h);if(f)return openField(i,f);return msg('入力したい範囲を、ドラッグして指定してください')}
+  try{await findFields(P)}catch(e){}const f=(P.fl||[]).find(g=>m.s[0]>=g.x&&m.s[0]<=g.x+g.w&&m.s[1]>=g.y&&m.s[1]<=g.y+g.h);if(f)return openField(i,f);return newFrameAt(i,m.s)}
  const x=Math.min(m.s[0],m.cur[0]),y=Math.min(m.s[1],m.cur[1]),w=Math.abs(m.cur[0]-m.s[0]),h=Math.abs(m.cur[1]-m.s[1]);
  if(w<8||h<6)return msg('範囲が小さすぎます。もう少し大きくドラッグしてください');
  try{await findFields(P)}catch(e){}
@@ -2650,9 +2655,10 @@ async function imgsToPdf(fs){const doc=await PDFLib.PDFDocument.create();for(con
  let w=img.width*.75,h=img.height*.75;const m=Math.max(w,h),k=m>1500?1500/m:1;w*=k;h*=k;doc.addPage([w,h]).drawImage(img,{x:0,y:0,width:w,height:h})}
  const out=await doc.save();return new File([out],(fs[0].name.replace(/\.[^.]+$/,'')||'image')+'.pdf',{type:'application/pdf'})}
 function lkPop(){$('#lkpop').style.display='block';msg('リンクさせたい範囲を選択後、上記ツールバーにURLを入力してください')}
+const tri=document.createElement('button');tri.id='tri';$('#rail').prepend(tri);window.triSync=()=>{tri.textContent=(thOpen||bmOpen||ffOpen)?'◀':'▶';tri.title=(thOpen||bmOpen||ffOpen)?'左のパネルを隠す':'左のパネルを表示'};tri.onclick=e=>{e.stopPropagation();if(thOpen||bmOpen||ffOpen){thToggle(false);bmToggle(false);ffToggle(false)}else thToggle(true);triSync()};triSync();
 $('#lkok').onclick=()=>{$('#lkpop').style.display='none'};
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#pages'))$('#lkpop').style.display='none'},true);
-const TIPS={'a:open':'PDFまたは画像（JPG・PNG等）を開きます。画面へドラッグ&ドロップでも開けます。','a:save':'編集内容を反映したPDFを保存します。','a:undo':'直前の操作を取り消します（Ctrl+Z）。','a:redo':'取り消した操作をやり直します。','a:del':'選択中の図形・元データを削除します。','t:select':'図形を選んで移動・拡大縮小します。何もない所のドラッグで画面移動。','t:marq':'ドラッグで範囲を囲み、中の図形をまとめて選択します。','a:orig':'PDFに元から入っている画像・図形も選択できるようにします。','t:tedit':'PDF内の文字をクリックして書き換え・削除します。','t:hl':'文字をなぞって蛍光ペン風のハイライトを引きます。','t:tcopy':'文字選択しテキスト挿入でペーストするとコピー可能です。','a:stamp':'登録した画像（印影など）をスタンプとして貼り付けます。','a:stadd':'スタンプ用の画像を登録します。','a:tht':'ページ一覧（サムネイル）を開閉。並べ替え・削除もできます。','a:bmt':'しおり（目次）を開閉します。','a:fft':'PDFの入力欄を一覧で入力します。','t:ffill':'入力欄の枠をタップして文字を入力します。','t:frange':'PDF上をドラッグした範囲に直接文字を入力します。','a:cad':'PDFの線をCAD形式（JWW/DXF）に変換します。','a:dwg':'DWGファイルをJWWに変換します。','a:alled':'文字・画像・図形など元データをすべて編集可能にします。','t:text':'クリックした位置にテキストを入力します。','t:image':'画像を選んでページ上に貼り付けます。','a:top':'選択図形を最前面へ。','a:up':'選択図形を1つ前面へ。','a:down':'選択図形を1つ背面へ。','a:bot':'選択図形を最背面へ。','t:tbox':'枠付きのテキストボックスを作ります。','t:callout':'枠＋引き出し線（矢印）付きの吹き出しを作ります。','t:leader':'枠なしの引き出し線。矢印の先端→文字の順にクリックします。文字は折れ点寄りに入力されます。','t:rect':'四角形を描きます。','t:ellipse':'円・楕円を描きます。','t:line':'直線を描きます（Shiftで水平・垂直）。','t:arrow':'矢印を描きます。','t:poly':'クリックを重ねて多角形を描きます。','t:pline':'クリックを重ねて折れ線を描きます。','t:pen':'マウス・指・ペンでなぞって自由に線を描きます。色・太さはツールバーで変更。','t:cloud':'雲形（修正指示用の囲み）を描きます。','t:bucket':'線で囲まれた範囲をクリックして塗りつぶします。','t:linkarea':'クリックするとリンク設定を開始。範囲を選択し、ツールバーにURLを入力します。','t:scale':'寸法が分かる2点と実寸(mm)を設定します。測定の前に行います。','t:dim':'2点間の寸法を表示します。','t:mdist':'折れ線の距離を測ります。','t:mperi':'囲んだ範囲の周囲長を測ります。','t:marea':'囲んだ範囲の面積を測ります。','a:zin':'画面を拡大します。','a:zout':'画面を縮小します。','a:zfit':'ページ幅に合わせて表示します。','a:help':'文字による操作説明を表示／非表示します。','a:guide':'図解で使い方を表示します。','a:rotl':'表示中のページを左に90°回転します。','a:rotr':'表示中のページを右に90°回転します。','a:rotal':'全ページを左に90°回転します。','a:rotar':'全ページを右に90°回転します。','s:mg':'複数のPDFを1つに結合します。','s:sp':'PDFをページごとに分割します。','s:a3':'A4のPDF2枚をA3の1枚にまとめます。','s:cp':'PDFの容量を小さくします。','s:ic':'画像の変換（HEIC→JPEG／圧縮／高画質化）をします。','s:pw':'PDFにパスワードを設定します。','s:xl':'PDFの表をExcelへ変換します。'};
+const TIPS={'a:open':'PDFまたは画像（JPG・PNG等）を開きます。画面へドラッグ&ドロップでも開けます。','a:save':'編集内容を反映したPDFを保存します。','a:undo':'直前の操作を取り消します（Ctrl+Z）。','a:redo':'取り消した操作をやり直します。','a:del':'選択中の図形・元データを削除します。','t:select':'図形を選んで移動・拡大縮小します。何もない所のドラッグで画面移動。','t:marq':'ドラッグで範囲を囲み、中の図形をまとめて選択します。','a:orig':'PDFに元から入っている画像・図形も選択できるようにします。','t:tedit':'PDF内の文字をクリックして書き換え・削除します。','t:hl':'文字をなぞって蛍光ペン風のハイライトを引きます。','t:tcopy':'文字選択しテキスト挿入でペーストするとコピー可能です。','a:stamp':'登録した画像（印影など）をスタンプとして貼り付けます。','a:stadd':'スタンプ用の画像を登録します。','a:tht':'ページ一覧（サムネイル）を開閉。並べ替え・削除もできます。','a:bmt':'しおり（目次）を開閉します。','a:fft':'PDFの入力欄を一覧で入力します。','t:ffill':'入力欄の枠をタップして入力します。枠が認識されない所は、タップすると新しい入力枠を作って入力できます。','t:frange':'PDF上をドラッグした範囲に直接文字を入力します。','a:cad':'PDFの線をCAD形式（JWW/DXF）に変換します。','a:dwg':'DWGファイルをJWWに変換します。','a:alled':'文字・画像・図形など元データをすべて編集可能にします。','t:text':'クリックした位置にテキストを入力します。','t:image':'画像を選んでページ上に貼り付けます。','a:top':'選択図形を最前面へ。','a:up':'選択図形を1つ前面へ。','a:down':'選択図形を1つ背面へ。','a:bot':'選択図形を最背面へ。','t:tbox':'枠付きのテキストボックスを作ります。','t:callout':'枠＋引き出し線（矢印）付きの吹き出しを作ります。','t:leader':'枠なしの引き出し線。矢印の先端→文字の順にクリックします。文字は折れ点寄りに入力されます。','t:rect':'四角形を描きます。','t:ellipse':'円・楕円を描きます。','t:line':'直線を描きます（Shiftで水平・垂直）。','t:arrow':'矢印を描きます。','t:poly':'クリックを重ねて多角形を描きます。','t:pline':'クリックを重ねて折れ線を描きます。','t:pen':'マウス・指・ペンでなぞって自由に線を描きます。色・太さはツールバーで変更。','t:cloud':'雲形（修正指示用の囲み）を描きます。','t:bucket':'線で囲まれた範囲をクリックして塗りつぶします。','t:linkarea':'クリックするとリンク設定を開始。範囲を選択し、ツールバーにURLを入力します。','t:scale':'寸法が分かる2点と実寸(mm)を設定します。測定の前に行います。','t:dim':'2点間の寸法を表示します。','t:mdist':'折れ線の距離を測ります。','t:mperi':'囲んだ範囲の周囲長を測ります。','t:marea':'囲んだ範囲の面積を測ります。','a:zin':'画面を拡大します。','a:zout':'画面を縮小します。','a:zfit':'ページ幅に合わせて表示します。','a:help':'文字による操作説明を表示／非表示します。','a:guide':'図解で使い方を表示します。','a:rotl':'表示中のページを左に90°回転します。','a:rotr':'表示中のページを右に90°回転します。','a:rotal':'全ページを左に90°回転します。','a:rotar':'全ページを右に90°回転します。','s:mg':'複数のPDFを1つに結合します。','s:sp':'PDFをページごとに分割します。','s:a3':'A4のPDF2枚をA3の1枚にまとめます。','s:cp':'PDFの容量を小さくします。','s:ic':'画像の変換（HEIC→JPEG／圧縮／高画質化）をします。','s:pw':'PDFにパスワードを設定します。','s:xl':'PDFの表をExcelへ変換します。'};
 (function(){const tp=$('#tip');let tm=0;document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('#rib .rb');clearTimeout(tm);if(!b){tp.style.display='none';return}tm=setTimeout(()=>{const nm=b.querySelector('span').textContent;tp.innerHTML='<b>'+nm+'</b><br>'+(TIPS[b.dataset.i]||nm);tp.style.display='block';const r=b.getBoundingClientRect(),w=tp.offsetWidth;tp.style.left=Math.max(6,Math.min(r.left,innerWidth-w-6))+'px';tp.style.top=(r.bottom+6)+'px'},300)});document.addEventListener('pointerdown',()=>{clearTimeout(tm);tp.style.display='none'},true)})();
 const bd_=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="11" fill="#2563eb"/><text x="${x}" y="${y+4.5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${n}</text>`,
 rib_=(btn,w)=>`<rect x="8" y="8" width="344" height="36" rx="6" fill="var(--cd)" stroke="var(--bd)"/><rect x="16" y="12" width="${w||60}" height="28" rx="5" fill="#2563eb"/><text x="${16+(w||60)/2}" y="31" font-size="12" fill="#fff" text-anchor="middle">${btn}</text>`,
@@ -2675,8 +2681,8 @@ Object.assign(HOW,{
 'a:rotl':'表示中のページを左に90°回転します（保存すると表示のとおりに保存）。','a:rotr':'表示中のページを右に90°回転します（保存すると表示のとおりに保存）。','a:rotal':'全ページを左に90°回転します。','a:rotar':'全ページを右に90°回転します。',
 'a:bmt':'左にしおり欄を開閉。ページ番号（「表示中」ボタンで現在のページ）としおり名を入れ、「＋大項目」または「＋細目」で追加。保存すると反映されます。',
 'a:fft':'右側に記入項目の一覧が開きます。フォント・日付形式を選び、各欄に入力するとPDFに反映。終了後「PDF保存」。',
-'t:ffill':'「記入欄 ○か所（青枠）」と表示されます。入力したい青枠をクリック／タップして入力。終了は「選択」ボタンまたはEsc。',
-'t:frange':'入力したい範囲をPDF上でドラッグすると、そこに直接入力できます（自動検出した青枠はクリックでも可）。終了は「選択」またはEsc。',
+'t:ffill':'「記入欄 ○か所（青枠）」と表示されます。入力したい青枠をクリック／タップして入力。枠が認識されていない所をクリックすると、その位置に新しい入力枠が作られ、そのまま入力できます（フォントは元PDFの近くの文字から自動判定）。終了は「選択」ボタンまたはEsc。',
+'t:frange':'入力したい範囲をPDF上でドラッグすると、そこに直接入力できます（大きさを指定したいとき）。クリックだけでも新しい入力枠を作れます。終了は「選択」またはEsc。',
 't:text':'クリックした位置に入力欄がすぐ開きます。入力してEscで確定（Enterは改行）。初期は太字。色・サイズ・フォントはツールバー、ダブルクリックで再編集。',
 't:tbox':'ドラッグで枠を作ると入力欄が開きます。入力してEscで確定。',
 't:callout':'①矢印の先端をクリック→②枠を置く位置をクリックすると入力欄が開きます。Escで確定。先端は橙色の●をドラッグして移動できます。',
@@ -2705,7 +2711,7 @@ Object.assign(HOW,{
 's:pw':'PDFを選び、開くパスワードと確認を入力（権限パスワードは任意で、印刷・コピー・編集の許可を制限）して保存。忘れると復元できません。',
 's:xl':'「Claudeを開いてExcel変換」を押すとClaudeが開き指示文が入力されます。そこにPDFをドロップ／添付して送信するとxlsxが作成されます。',
 'a:zin':'約15%ずつ画面を拡大します（Ctrl+ホイールでも可）。','a:zfit':'ページの幅に合わせて表示します。'});
-const BASIC=[['ツールの使い方の基本','図形・テキスト系のツールは、1つ描き終わると自動で「選択」に戻ります。続けて描くときはもう一度ボタンを押します（ペンだけは選択に戻らず続けて描けます）。'],['選択と移動','「選択」でクリック→ドラッグで移動、四隅の□で拡大縮小。何もない所をドラッグすると画面が動きます。'],['画面操作','ホイールでページ送り、Ctrl+ホイールで拡大縮小、Shift+ホイールで横移動。'],['右クリック','選択した図形で色・透過・線幅・種類切替・複製・重ね順・削除のメニューを表示。'],['取り消し／解除','Ctrl+Zで元に戻す。Escでツール解除・入力の確定。'],['ボタンの説明','各ボタンにカーソルを合わせると、役割の説明が表示されます。'],['ファイルのドロップ','PDF・画像（JPG/PNG等）は画面にドロップして開く。開いた後の画像ドロップは、その位置に貼り付け。DWGはJWWへ変換。'],['保存','「PDF保存」で「元の名前_編集.pdf」を保存。画面右下に自動保存の時刻が出ます。']];
+const BASIC=[['ツールの使い方の基本','図形・テキスト系のツールは、1つ描き終わると自動で「選択」に戻ります。続けて描くときはもう一度ボタンを押します（ペンだけは選択に戻らず続けて描けます）。'],['選択と移動','「選択」でクリック→ドラッグで移動、四隅の□で拡大縮小。何もない所をドラッグすると画面が動きます。'],['画面操作','ホイールでページ送り、Ctrl+ホイールで拡大縮小、Shift+ホイールで横移動。'],['左のパネル','サムネイル・しおり・記入項目の欄は、見出し右の「◀」で折りたたみ、左端の「▶」で再表示できます。起動時は表示された状態です。'],['右クリック','選択した図形で色・透過・線幅・種類切替・複製・重ね順・削除のメニューを表示。'],['取り消し／解除','Ctrl+Zで元に戻す。Escでツール解除・入力の確定。'],['ボタンの説明','各ボタンにカーソルを合わせると、役割の説明が表示されます。'],['ファイルのドロップ','PDF・画像（JPG/PNG等）は画面にドロップして開く。開いた後の画像ドロップは、その位置に貼り付け。DWGはJWWへ変換。'],['保存','「PDF保存」で「元の名前_編集.pdf」を保存。画面右下に自動保存の時刻が出ます。']];
 function openGuide(k){k=k===undefined?0:k;const fig=typeof k==='number',tabs=TABS.map(x=>x[0]);
 $('#gdn').innerHTML='<small style="color:var(--mu)">図解で見る</small>'+GD.map((g,i)=>`<button data-g="${i}" class="${k===i?'pri':''}">${g[0]}</button>`).join('')+'<small style="color:var(--mu)">機能ごとの説明</small>'+TABS.map(x=>`<button data-g="${x[0]}" class="${k===x[0]?'pri':''}">${x[1]}</button>`).join('')+`<button data-g="basic" class="${k==='basic'?'pri':''}">基本操作</button>`;
 let h;if(fig){const g=GD[k];h=`<h3>${g[0]}</h3><div>${g[1]}</div>${g[2]}<ol>${g[3].map(s=>`<li>${s}</li>`).join('')}</ol>`}
