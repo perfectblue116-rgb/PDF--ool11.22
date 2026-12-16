@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>PDFツール</title><meta name="app-version" content="2026-12-16-ipad">
+<title>PDFツール</title><meta name="app-version" content="2026-12-16c">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563eb"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PDFツール">
+<script>/* 古いキャッシュ(Service Worker)が残っている場合に一度だけ破棄して読み込み直す＋バージョン表示 */
+(function(){const V='2026-12-16c';try{if(localStorage.getItem('pt-ver')!==V){localStorage.setItem('pt-ver',V);if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):0).then(()=>{if(!sessionStorage.getItem('pt-rl')){sessionStorage.setItem('pt-rl','1');location.reload()}}).catch(()=>{})}}}catch(e){}
+document.addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('tabs');if(t){const b=document.createElement('span');b.textContent='v'+V;b.style.cssText='font-size:10px;color:var(--mu);margin-left:6px;flex:none';t.appendChild(b)}})})();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
