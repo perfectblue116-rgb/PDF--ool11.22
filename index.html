@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>PDFツール</title><meta name="app-version" content="2026-12-16c">
+<title>PDFツール</title><meta name="app-version" content="2026-12-16d">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563eb"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PDFツール">
 <script>/* 古いキャッシュ(Service Worker)が残っている場合に一度だけ破棄して読み込み直す＋バージョン表示 */
-(function(){const V='2026-12-16c';try{if(localStorage.getItem('pt-ver')!==V){localStorage.setItem('pt-ver',V);if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):0).then(()=>{if(!sessionStorage.getItem('pt-rl')){sessionStorage.setItem('pt-rl','1');location.reload()}}).catch(()=>{})}}}catch(e){}
+(function(){const V='2026-12-16d';try{if(localStorage.getItem('pt-ver')!==V){localStorage.setItem('pt-ver',V);if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):0).then(()=>{if(!sessionStorage.getItem('pt-rl')){sessionStorage.setItem('pt-rl','1');location.reload()}}).catch(()=>{})}}}catch(e){}
 document.addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('tabs');if(t){const b=document.createElement('span');b.textContent='v'+V;b.style.cssText='font-size:10px;color:var(--mu);margin-left:6px;flex:none';t.appendChild(b)}})})();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1131,7 +1131,7 @@ async function autoFill0(p,i){const P=E.pages[i],th=+$('#th').value;msg('解析�
 let hlr=null;
 async function textItems(P){if(P.ti)return P.ti;const tc=await P.pg.getTextContent(),vt=vp(P,1).transform,sc=Math.hypot(vt[0],vt[1]),out=[],fonts={},gf=n=>{if(n in fonts)return fonts[n];let f=null;try{f=P.pg.commonObjs.get(n)}catch(e){}const nm=(f&&f.name)||'';const st=pdfFontStyle(nm);return fonts[n]={t3:!!(f&&(f.isType3Font||f.type==='Type3'))||/^Type3/i.test(nm),nm:nm.replace(/^[A-Z]{6}\+/,''),ff:st.ff,fn:st.fn,it:!!(f&&f.italic)||/ital|obli/i.test(nm),bd:!!(f&&f.bold)||/bold|black|heavy/i.test(nm)}};
  P.tiBad=[];const garb=(s,h)=>{if(h>(P.h||1e9)*.25)return true;const w=(s.match(/[\u0000-\u001f\u007f-\u00bf\u00d7\u00f7\ue000-\uf8ff\ufffd]/g)||[]).length;return w>0&&w>=Math.max(1,s.length*.25)};
- for(const it of tc.items){if(!it.str)continue;const t=mul(vt,it.transform),a=Math.hypot(t[0],t[1]),h=Math.hypot(t[2],t[3]);if(garb(it.str,h)||gf(it.fontName).t3){if(t[0]>0&&h>=2)P.tiBad.push({x:t[4],b:t[5],h:Math.min(h,(P.h||1e9)*.05),w:Math.max(20,(it.width||0)*sc)});continue}
+ for(const it of tc.items){if(!it.str)continue;const t=mul(vt,it.transform),a=Math.hypot(t[0],t[1]),h=Math.hypot(t[2],t[3]);if(garb(it.str,h)||(gf(it.fontName).t3&&!/[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(it.str)&&!/^[0-9 .,:;\-\/()%¥]+$/.test(it.str))){if(t[0]>0&&h>=2)P.tiBad.push({x:t[4],b:t[5],h:Math.min(h,(P.h||1e9)*.05),w:Math.max(20,(it.width||0)*sc)});continue}
   if(t[0]<=0||Math.abs(t[1])>.02*Math.abs(t[0])+.01||h<2)continue;const w=(it.width||0)*sc;const fo=gf(it.fontName);out.push({x:t[4],b:t[5],h,w:w>0?w:a*it.str.length*.5,s:it.str,nm:fo.nm,ff:fo.ff,fn:fo.fn,it:fo.it||Math.abs(t[2])>.12*Math.abs(t[3]),bd:fo.bd})}
  return P.ti=out}
 function lineOf(items,k){const it=items[k],L=items.filter(o=>Math.abs(o.b-it.b)<it.h*.35&&o.h>it.h*.6&&o.h<it.h*1.6).sort((a,b)=>a.x-b.x),g=it.h*.8;let l=L.indexOf(it),r=l;
